@@ -53,8 +53,29 @@ collections:
         options: [ドリンク, フード, スイーツ, その他]
       - { label: 価格（円）, name: price, widget: number, value_type: int, min: 0 }
       - { label: 説明, name: description, widget: text }
+      - label: 写真
+        name: image
+        widget: image
+        required: false
+        hint: メニューの写真です。横長がおすすめです。1枚5MB以内を目安にしてください。
       - { label: おすすめに表示する, name: recommended, widget: boolean, default: false }
       - { label: 売り切れ, name: soldOut, widget: boolean, default: false }
+      - { label: 表示順（小さい順）, name: order, widget: number, value_type: int, default: 99 }
+
+  - name: gallery
+    label: ギャラリー
+    folder: src/content/gallery
+    extension: json
+    format: json
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - { label: タイトル, name: title, widget: string, hint: 例：お店の外観／ステンドグラスの窓 }
+      - label: 写真
+        name: image
+        widget: image
+        hint: 外観やステンドグラス、店内の写真です。1枚5MB以内を目安にしてください。
+      - { label: 説明（写真の下に表示）, name: caption, widget: string, required: false }
       - { label: 表示順（小さい順）, name: order, widget: number, value_type: int, default: 99 }
 
   - name: news

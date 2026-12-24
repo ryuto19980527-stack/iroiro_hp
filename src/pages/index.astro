@@ -1,15 +1,26 @@
 ---
 import settings from '../content/settings.json';
 const uploadModules = import.meta.glob('../assets/uploads/*.{webp,jpg,jpeg,png,svg}', { eager: true });
-const heroFileName = settings.heroImage.split('/').pop();
-const heroModule: any = Object.entries(uploadModules).find(([path]) => path.endsWith(`/${heroFileName}`))?.[1];
-const hero = heroModule?.default;
+const resolveUpload = (imagePath?: string) => {
+  if (!imagePath) return undefined;
+  const fileName = imagePath.split('/').pop();
+  const mod: any = Object.entries(uploadModules).find(([path]) => path.endsWith(`/${fileName}`))?.[1];
+  return mod?.default;
+};
+const hero = resolveUpload(settings.heroImage);
 
 const menuModules = import.meta.glob('../content/menu/*.json', { eager: true });
 const menu = Object.values(menuModules)
   .map((m: any) => m.default)
   .sort((a: any, b: any) => a.order - b.order);
 const categories = [...new Set(menu.map((item: any) => item.category))];
+
+const galleryModules = import.meta.glob('../content/gallery/*.json', { eager: true });
+const gallery = Object.values(galleryModules)
+  .map((m: any) => m.default)
+  .map((item: any) => ({ ...item, image: resolveUpload(item.image) }))
+  .filter((item: any) => item.image)
+  .sort((a: any, b: any) => (a.order ?? 99) - (b.order ?? 99));
 const title = `${settings.shopName}｜南島原のステンドグラスカフェ`;
 ---
 
@@ -31,6 +42,7 @@ const title = `${settings.shopName}｜南島原のステンドグラスカフェ
       </a>
       <nav>
         <a href="#about">お店について</a>
+        <a href="#gallery">ギャラリー</a>
         <a href="#menu">メニュー</a>
         <a href="#access">アクセス</a>
       </nav>
@@ -80,6 +92,24 @@ const title = `${settings.shopName}｜南島原のステンドグラスカフェ
         </div>
       </section>
 
+      {gallery.length > 0 && (
+        <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
+          <div class="section-head">
+            <p class="eyebrow dark">GALLERY</p>
+            <h2 id="gallery-title">ギャラリー</h2>
+            <p>外観やステンドグラス、店内の様子をご紹介します。</p>
+          </div>
+          <div class="gallery-grid">
+            {gallery.map((item: any) => (
+              <figure class="gallery-item">
+                <img src={item.image.src} alt={item.caption || 'カフェの写真'} loading="lazy" />
+                {item.caption && <figcaption>{item.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section class="section menu" id="menu" aria-labelledby="menu-title">
         <div class="section-head">
           <p class="eyebrow dark">MENU</p>
@@ -91,8 +121,11 @@ const title = `${settings.shopName}｜南島原のステンドグラスカフェ
             <h3>{category}</h3>
             <div class="menu-grid">
               {menu.filter((item: any) => item.category === category).map((item: any) => (
-                <article class:list={['menu-card', { soldout: item.soldOut }]}>
-                  <div>
+                <article class:list={['menu-card', { soldout: item.soldOut, 'has-image': resolveUpload(item.image) }]}>
+                  {resolveUpload(item.image) && (
+                    <img class="menu-image" src={resolveUpload(item.image).src} alt={item.name} loading="lazy" />
+                  )}
+                  <div class="menu-body">
                     <div class="menu-title-row">
                       <h4>{item.name}</h4>
                       {item.recommended && <span class="badge">おすすめ</span>}
@@ -226,7 +259,16 @@ const title = `${settings.shopName}｜南島原のステンドグラスカフェ
   .glass-panel span:nth-child(6) { background: linear-gradient(145deg,#d97742,#ffd2a8); }
   .glass-panel span:nth-child(7) { background: linear-gradient(145deg,#2f7f86,#a8ded8); }
   .glass-panel span:nth-child(8) { background: linear-gradient(145deg,#315f9e,#f0d48a); }
+  .gallery { border-top: 1px solid var(--line); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .gallery-item { margin: 0; overflow: hidden; border-radius: 1.1rem; border: 1px solid var(--line); background: #fff; }
+  .gallery-item img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .gallery-item figcaption { padding: .7rem 1rem; color: var(--muted); font-size: .94rem; }
   .menu { border-top: 1px solid var(--line); }
+  .menu-card.has-image { flex-direction: column; padding: 0; overflow: hidden; }
+  .menu-image { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .menu-card.has-image .menu-body { padding: 1.25rem 1.25rem 0; }
+  .menu-card.has-image .price { padding: 0 1.25rem 1.25rem; }
   .menu-category { margin-top: 2.2rem; }
   .menu-category > h3 { display: flex; align-items: center; gap: 1rem; }
   .menu-category > h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }

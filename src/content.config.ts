@@ -8,6 +8,7 @@ const menu = defineCollection({
     category: z.string(),
     price: z.number().int().nonnegative(),
     description: z.string(),
+    image: z.string().optional(),
     recommended: z.boolean().default(false),
     soldOut: z.boolean().default(false),
     order: z.number().default(99),
@@ -22,4 +23,14 @@ const news = defineCollection({
   }),
 });
 
-export const collections = { menu, news };
+const gallery = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/gallery' }),
+  schema: z.object({
+    title: z.string(),
+    image: z.string(),
+    caption: z.string().optional(),
+    order: z.number().default(99),
+  }),
+});
+
+export const collections = { menu, news, gallery };
