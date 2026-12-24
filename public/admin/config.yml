@@ -78,18 +78,6 @@ collections:
       - { label: 説明（写真の下に表示）, name: caption, widget: string, required: false }
       - { label: 表示順（小さい順）, name: order, widget: number, value_type: int, default: 99 }
 
-  - name: instagram
-    label: Instagram投稿
-    folder: src/content/instagram
-    extension: json
-    format: json
-    create: true
-    slug: '{{slug}}'
-    fields:
-      - { label: タイトル（管理用）, name: title, widget: string, hint: 例：クリスマスケーキの投稿 }
-      - { label: 投稿URL, name: url, widget: string, hint: Instagramの投稿を開いて「リンクをコピー」したURLを貼ってください }
-      - { label: 表示順（小さい順）, name: order, widget: number, value_type: int, default: 99 }
-
   - name: news
     label: お知らせ
     folder: src/content/news

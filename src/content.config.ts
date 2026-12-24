@@ -33,13 +33,4 @@ const gallery = defineCollection({
   }),
 });
 
-const instagram = defineCollection({
-  loader: glob({ pattern: '**/*.json', base: './src/content/instagram' }),
-  schema: z.object({
-    title: z.string(),
-    url: z.string().url(),
-    order: z.number().default(99),
-  }),
-});
-
-export const collections = { menu, news, gallery, instagram };
+export const collections = { menu, news, gallery };
