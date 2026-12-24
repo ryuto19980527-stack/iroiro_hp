@@ -1,1 +1,10 @@
-{"category":"ドリンク","description":"ほっとする味わいの定番ブレンド。（たたき台）","name":"ブレンドコーヒー","order":1,"price":550,"recommended":true,"soldOut":false}
+{
+  "name": "ブレンドコーヒー",
+  "category": "ドリンク",
+  "price": 550,
+  "description": "ほっとする味わいの定番ブレンド。（たたき台）",
+  "image": "/src/assets/uploads/1000001908.jpg",
+  "recommended": true,
+  "soldOut": false,
+  "order": 1
+}
