@@ -4,6 +4,8 @@ backend:
   name: github
   repo: ryuto19980527-stack/iroiro_hp
   branch: main
+  auth_type: additions
+  base_url: https://iroiro-hp-admin.ryuto19980527.workers.dev
 
 # 管理ページからアップロードした写真の保存先
 media_folder: src/assets/uploads
