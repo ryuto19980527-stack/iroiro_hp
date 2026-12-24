@@ -7,6 +7,6 @@ const isGitHubPagesPreview = process.env.GITHUB_ACTIONS === 'true';
 export default defineConfig({
   site: isGitHubPagesPreview
     ? 'https://ryuto19980527-stack.github.io'
-    : 'https://iroiro-hp.pages.dev',
+    : 'https://iroiro-hp-cw1.pages.dev',
   base: isGitHubPagesPreview ? '/iroiro_hp' : '/',
 });
