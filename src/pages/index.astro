@@ -1,0 +1,261 @@
+---
+import settings from '../content/settings.json';
+const uploadModules = import.meta.glob('../assets/uploads/*.{webp,jpg,jpeg,png,svg}', { eager: true });
+const heroFileName = settings.heroImage.split('/').pop();
+const heroModule: any = Object.entries(uploadModules).find(([path]) => path.endsWith(`/${heroFileName}`))?.[1];
+const hero = heroModule?.default;
+
+const menuModules = import.meta.glob('../content/menu/*.json', { eager: true });
+const menu = Object.values(menuModules)
+  .map((m: any) => m.default)
+  .sort((a: any, b: any) => a.order - b.order);
+const categories = [...new Set(menu.map((item: any) => item.category))];
+const title = `${settings.shopName}｜南島原のステンドグラスカフェ`;
+---
+
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={settings.catchcopy} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={settings.catchcopy} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>{settings.shopName}</span>
+      </a>
+      <nav>
+        <a href="#about">お店について</a>
+        <a href="#menu">メニュー</a>
+        <a href="#access">アクセス</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <img src={hero.src} alt={settings.heroAlt} loading="eager" />
+        <div class="hero-shade"></div>
+        <div class="hero-copy">
+          <p class="eyebrow">MINAMISHIMABARA, NAGASAKI</p>
+          <h1>{settings.catchcopy}</h1>
+          <p class="hero-meta">{settings.hours}　／　{settings.closedDays}</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#menu">メニューを見る</a>
+            <a class="button ghost" href="#access">アクセス</a>
+          </div>
+          <p class="draft-note">※写真・店名・メニューはたたき台です</p>
+        </div>
+      </section>
+
+      <section class="section news" aria-labelledby="news-title">
+        <div class="section-head">
+          <p class="eyebrow dark">NEWS</p>
+          <h2 id="news-title">お知らせ</h2>
+        </div>
+        <article class="news-card">
+          <time datetime="2026-12-24">2026.12.24</time>
+          <div>
+            <h3>ホームページのたたき台を作りました</h3>
+            <p>店名・メニュー・写真が決まったら、このお知らせも管理ページから差し替えられます。</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="section about" id="about" aria-labelledby="about-title">
+        <div class="about-grid">
+          <div>
+            <p class="eyebrow dark">ABOUT</p>
+            <h2 id="about-title">{settings.aboutTitle}</h2>
+            {settings.aboutBody.split('\n\n').map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+          <div class="glass-panel" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section menu" id="menu" aria-labelledby="menu-title">
+        <div class="section-head">
+          <p class="eyebrow dark">MENU</p>
+          <h2 id="menu-title">メニュー</h2>
+          <p>価格や内容は管理ページからいつでも変更できます。</p>
+        </div>
+        {categories.map((category) => (
+          <div class="menu-category">
+            <h3>{category}</h3>
+            <div class="menu-grid">
+              {menu.filter((item: any) => item.category === category).map((item: any) => (
+                <article class:list={['menu-card', { soldout: item.soldOut }]}>
+                  <div>
+                    <div class="menu-title-row">
+                      <h4>{item.name}</h4>
+                      {item.recommended && <span class="badge">おすすめ</span>}
+                      {item.soldOut && <span class="badge muted">売り切れ</span>}
+                    </div>
+                    <p>{item.description}</p>
+                  </div>
+                  <p class="price">¥{item.price.toLocaleString('ja-JP')}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <section class="section access" id="access" aria-labelledby="access-title">
+        <div class="access-card">
+          <div>
+            <p class="eyebrow dark">ACCESS</p>
+            <h2 id="access-title">営業時間・アクセス</h2>
+            <dl>
+              <div><dt>営業時間</dt><dd>{settings.hours}</dd></div>
+              <div><dt>定休日</dt><dd>{settings.closedDays}</dd></div>
+              <div><dt>住所</dt><dd>{settings.address}</dd></div>
+              <div><dt>駐車場</dt><dd>{settings.parking}</dd></div>
+              {settings.phone && <div><dt>電話</dt><dd>{settings.phone}</dd></div>}
+            </dl>
+          </div>
+          <div class="access-actions">
+            <a class="button primary" href={settings.googleMapsUrl} target="_blank" rel="noreferrer">Googleマップで見る</a>
+            {settings.instagramUrl && <a class="button outline" href={settings.instagramUrl} target="_blank" rel="noreferrer">Instagram</a>}
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>{settings.shopName}</p>
+      <p>ステンドグラスの光と一緒に、ゆっくりどうぞ。</p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  :root {
+    --ink: #2f241d;
+    --muted: #75665c;
+    --paper: #fffaf2;
+    --cream: #f6ead9;
+    --amber: #c47b24;
+    --blue: #245f8f;
+    --green: #4d7a52;
+    --line: #e4d4bf;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+    line-height: 1.8;
+  }
+  a { color: inherit; }
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: .85rem clamp(1rem, 4vw, 3rem);
+    color: #fff;
+    background: linear-gradient(180deg, rgba(25,16,10,.62), transparent);
+  }
+  .brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; font-weight: 700; letter-spacing: .04em; }
+  .brand-mark {
+    width: 1.65rem; height: 1.65rem; border-radius: 50% 50% 45% 45%;
+    background: conic-gradient(from 20deg, #245f8f, #e5a83b, #4d7a52, #a63d40, #245f8f);
+    border: 2px solid rgba(255,255,255,.85);
+    box-shadow: 0 0 18px rgba(255,190,80,.65);
+  }
+  nav { display: flex; gap: 1.2rem; font-size: .92rem; }
+  nav a { text-decoration: none; }
+  .hero { position: relative; min-height: 92svh; display: grid; align-items: end; overflow: hidden; color: #fff; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: slow-zoom 18s ease-out both; }
+  @keyframes slow-zoom { from { transform: scale(1.06); } to { transform: scale(1); } }
+  .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(24,14,8,.68), rgba(24,14,8,.18) 58%, transparent), linear-gradient(0deg, rgba(24,14,8,.55), transparent 45%); }
+  .hero-copy { position: relative; width: min(760px, 92vw); padding: 8rem clamp(1.2rem, 6vw, 5rem) clamp(3rem, 8vw, 5.5rem); }
+  .eyebrow { margin: 0 0 .7rem; font-family: system-ui, sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .28em; }
+  .eyebrow.dark { color: var(--amber); }
+  h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 4.6rem); line-height: 1.28; letter-spacing: .03em; text-wrap: balance; }
+  h2 { margin: 0 0 1rem; font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.35; }
+  h3, h4 { line-height: 1.45; }
+  .hero-meta { margin: 1.2rem 0 0; font-family: system-ui, sans-serif; }
+  .hero-actions, .access-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+  .button {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: .78rem 1.35rem; border-radius: 999px; text-decoration: none;
+    font-family: system-ui, sans-serif; font-weight: 700;
+  }
+  .button.primary { background: #e5a83b; color: #2c1c0d; }
+  .button.ghost { border: 1px solid rgba(255,255,255,.8); color: #fff; backdrop-filter: blur(6px); }
+  .button.outline { border: 1px solid var(--amber); color: var(--amber); }
+  .draft-note { font-size: .85rem; opacity: .86; }
+  .section { width: min(1120px, 92vw); margin: 0 auto; padding: clamp(3.5rem, 8vw, 6rem) 0; }
+  .section-head { margin-bottom: 2rem; }
+  .section-head p { color: var(--muted); }
+  .news-card {
+    display: grid; grid-template-columns: 8rem 1fr; gap: 1.5rem;
+    padding: 1.4rem; border: 1px solid var(--line); border-radius: 1.2rem; background: #fff;
+  }
+  .news-card time { color: var(--amber); font-family: system-ui, sans-serif; font-weight: 700; }
+  .news-card h3, .news-card p { margin: 0; }
+  .about { border-top: 1px solid var(--line); }
+  .about-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .about p { color: #4d3d33; }
+  .glass-panel {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+    padding: 8px; border-radius: 999px 999px 1.4rem 1.4rem;
+    background: #3a2a20; box-shadow: 0 24px 60px rgba(83,52,24,.22);
+    transform: rotate(-1deg);
+  }
+  .glass-panel span { min-height: 7.5rem; border-radius: .5rem; }
+  .glass-panel span:nth-child(1) { background: linear-gradient(145deg,#2d6fa3,#9fd0e8); border-radius: 999px 0 .5rem .5rem; }
+  .glass-panel span:nth-child(2) { background: linear-gradient(145deg,#e8b84b,#fff0b8); }
+  .glass-panel span:nth-child(3) { background: linear-gradient(145deg,#5d8a5a,#cfe3ae); }
+  .glass-panel span:nth-child(4) { background: linear-gradient(145deg,#a63d40,#e7a0a0); border-radius: 0 999px .5rem .5rem; }
+  .glass-panel span:nth-child(5) { background: linear-gradient(145deg,#7b5aa6,#d7c4ef); }
+  .glass-panel span:nth-child(6) { background: linear-gradient(145deg,#d97742,#ffd2a8); }
+  .glass-panel span:nth-child(7) { background: linear-gradient(145deg,#2f7f86,#a8ded8); }
+  .glass-panel span:nth-child(8) { background: linear-gradient(145deg,#315f9e,#f0d48a); }
+  .menu { border-top: 1px solid var(--line); }
+  .menu-category { margin-top: 2.2rem; }
+  .menu-category > h3 { display: flex; align-items: center; gap: 1rem; }
+  .menu-category > h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .menu-card {
+    display: flex; justify-content: space-between; gap: 1rem;
+    padding: 1.25rem; border: 1px solid var(--line); border-radius: 1.1rem; background: #fff;
+  }
+  .menu-card.soldout { opacity: .58; }
+  .menu-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+  .menu-card h4, .menu-card p { margin: 0; }
+  .menu-card p { color: var(--muted); font-size: .94rem; }
+  .badge { padding: .12rem .55rem; border-radius: 999px; background: #f7dfae; color: #7a4b08; font-family: system-ui, sans-serif; font-size: .75rem; font-weight: 700; }
+  .badge.muted { background: #eee5da; color: #75665c; }
+  .price { white-space: nowrap; font-family: system-ui, sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--ink) !important; }
+  .access-card {
+    display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;
+    padding: clamp(1.5rem, 4vw, 2.6rem); border-radius: 1.5rem;
+    background: linear-gradient(135deg, #fff, var(--cream)); border: 1px solid var(--line);
+  }
+  dl { margin: 0; }
+  dl div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: .55rem 0; border-bottom: 1px dashed var(--line); }
+  dt { color: var(--muted); font-family: system-ui, sans-serif; font-weight: 700; }
+  dd { margin: 0; }
+  footer { padding: 2.5rem 1rem; text-align: center; color: #f7ead6; background: #2f241d; }
+  footer p { margin: .2rem 0; }
+  @media (max-width: 720px) {
+    nav { display: none; }
+    .news-card, .about-grid, .access-card { grid-template-columns: 1fr; }
+    .glass-panel span { min-height: 5rem; }
+  }
+</style>

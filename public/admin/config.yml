@@ -1,0 +1,64 @@
+# Sveltia CMS 設定（たたき台）
+# 公開前に backend.repo を実際の GitHub リポジトリ（owner/repo）に差し替えてください。
+backend:
+  name: github
+  repo: ryuto19980527-stack/iroiro_hp
+  branch: main
+
+# 管理ページからアップロードした写真の保存先
+media_folder: src/assets/uploads
+public_folder: /src/assets/uploads
+
+locale: ja
+
+collections:
+  - name: settings
+    label: お店の基本情報
+    files:
+      - name: settings
+        label: 店名・営業時間・トップ写真
+        file: src/content/settings.json
+        fields:
+          - { label: 店名, name: shopName, widget: string }
+          - { label: キャッチコピー, name: catchcopy, widget: string }
+          - label: トップの写真
+            name: heroImage
+            widget: image
+            hint: 横長の写真がおすすめです。1枚5MB以内を目安にしてください。
+          - { label: トップ写真の説明, name: heroAlt, widget: string, hint: 例：ステンドグラスから光が差し込む店内 }
+          - { label: お店紹介の見出し, name: aboutTitle, widget: string }
+          - { label: お店紹介の文章, name: aboutBody, widget: text }
+          - { label: 営業時間, name: hours, widget: string, hint: 例：10:00〜17:00 }
+          - { label: 定休日, name: closedDays, widget: string, hint: 例：火曜日・水曜日 }
+          - { label: 住所, name: address, widget: string }
+          - { label: 駐車場, name: parking, widget: string }
+          - { label: 電話番号, name: phone, widget: string, required: false }
+          - { label: InstagramのURL, name: instagramUrl, widget: string, required: false }
+          - { label: GoogleマップのURL, name: googleMapsUrl, widget: string }
+
+  - name: menu
+    label: メニュー
+    folder: src/content/menu
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - { label: メニュー名, name: name, widget: string }
+      - label: カテゴリ
+        name: category
+        widget: select
+        options: [ドリンク, フード, スイーツ, その他]
+      - { label: 価格（円）, name: price, widget: number, value_type: int, min: 0 }
+      - { label: 説明, name: description, widget: text }
+      - { label: おすすめに表示する, name: recommended, widget: boolean, default: false }
+      - { label: 売り切れ, name: soldOut, widget: boolean, default: false }
+      - { label: 表示順（小さい順）, name: order, widget: number, value_type: int, default: 99 }
+
+  - name: news
+    label: お知らせ
+    folder: src/content/news
+    create: true
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    fields:
+      - { label: タイトル, name: title, widget: string }
+      - { label: 日付, name: date, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false }
+      - { label: 本文, name: body, widget: markdown }
