@@ -62,7 +62,16 @@ const title = `${settings.shopName}｜南島原のステンドグラスカフェ
           </div>
           <p class="draft-note">※写真・店名・メニューはたたき台です</p>
         </div>
+        <a class="scroll-cue" href="#about" aria-label="下へスクロール"><span></span>SCROLL</a>
       </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          {Array.from({ length: 2 }).map(() => (
+            <span>STAINED GLASS ✦ MINAMISHIMABARA ✦ COFFEE &amp; SWEETS ✦ SLOW TIME ✦ </span>
+          ))}
+        </div>
+      </div>
 
       <section class="section news" aria-labelledby="news-title">
         <div class="section-head">
@@ -101,7 +110,7 @@ const title = `${settings.shopName}｜南島原のステンドグラスカフェ
           </div>
           <div class="gallery-grid">
             {gallery.map((item: any) => (
-              <figure class="gallery-item">
+              <figure class="gallery-item" data-lightbox>
                 <img src={item.image.src} alt={item.caption || 'カフェの写真'} loading="lazy" />
                 {item.caption && <figcaption>{item.caption}</figcaption>}
               </figure>
@@ -115,9 +124,15 @@ const title = `${settings.shopName}｜南島原のステンドグラスカフェ
           <p class="eyebrow dark">MENU</p>
           <h2 id="menu-title">メニュー</h2>
           <p>価格や内容は管理ページからいつでも変更できます。</p>
+          <div class="menu-filters" role="tablist" aria-label="メニューのカテゴリ">
+            <button type="button" class="filter-chip is-active" data-filter="all">すべて</button>
+            {categories.map((category) => (
+              <button type="button" class="filter-chip" data-filter={category}>{category}</button>
+            ))}
+          </div>
         </div>
         {categories.map((category) => (
-          <div class="menu-category">
+          <div class="menu-category" data-category={category}>
             <h3>{category}</h3>
             <div class="menu-grid">
               {menu.filter((item: any) => item.category === category).map((item: any) => (
@@ -166,6 +181,14 @@ const title = `${settings.shopName}｜南島原のステンドグラスカフェ
       <p>{settings.shopName}</p>
       <p>ステンドグラスの光と一緒に、ゆっくりどうぞ。</p>
     </footer>
+    <div class="lightbox" hidden>
+      <button type="button" class="lightbox-close" aria-label="閉じる">×</button>
+      <figure>
+        <img alt="" />
+        <figcaption></figcaption>
+      </figure>
+    </div>
+    <a class="back-to-top" href="#top" aria-label="ページの先頭へ戻る">↑</a>
     <script>
       const revealTargets = document.querySelectorAll(
         '.section-head, .news-card, .about-grid > div, .gallery-item, .menu-category > h3, .menu-card, .access-card'
@@ -204,6 +227,55 @@ const title = `${settings.shopName}｜南島原のステンドグラスカフェ
       };
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
+
+      // メニューのカテゴリ絞り込み
+      const chips = document.querySelectorAll('.filter-chip');
+      const menuCategories = document.querySelectorAll('.menu-category');
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          chips.forEach((c) => c.classList.remove('is-active'));
+          chip.classList.add('is-active');
+          const filter = chip.dataset.filter;
+          menuCategories.forEach((section) => {
+            const show = filter === 'all' || section.dataset.category === filter;
+            section.classList.toggle('is-hidden', !show);
+            if (show) {
+              section.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+            }
+          });
+        });
+      });
+
+      // ギャラリーのライトボックス
+      const lightbox = document.querySelector('.lightbox');
+      const lightboxImg = lightbox?.querySelector('img');
+      const lightboxCaption = lightbox?.querySelector('figcaption');
+      document.querySelectorAll('[data-lightbox]').forEach((item) => {
+        item.addEventListener('click', () => {
+          const img = item.querySelector('img');
+          if (!img || !lightbox || !lightboxImg) return;
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt;
+          if (lightboxCaption) lightboxCaption.textContent = item.querySelector('figcaption')?.textContent ?? '';
+          lightbox.hidden = false;
+          requestAnimationFrame(() => lightbox.classList.add('is-open'));
+          document.body.style.overflow = 'hidden';
+        });
+      });
+      const closeLightbox = () => {
+        if (!lightbox) return;
+        lightbox.classList.remove('is-open');
+        document.body.style.overflow = '';
+        setTimeout(() => { lightbox.hidden = true; }, 300);
+      };
+      lightbox?.addEventListener('click', closeLightbox);
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+      // 先頭へ戻るボタン
+      const backToTop = document.querySelector('.back-to-top');
+      window.addEventListener('scroll', () => {
+        backToTop?.classList.toggle('is-visible', window.scrollY > 700);
+      }, { passive: true });
     </script>
   </body>
 </html>
@@ -380,6 +452,83 @@ const title = `${settings.shopName}｜南島原のステンドグラスカフェ
     0%, 100% { transform: rotate(-1deg) translateY(0); }
     50% { transform: rotate(-.4deg) translateY(-10px); }
   }
+  /* --- 大企業サイト風の追加演出 --- */
+  .scroll-cue {
+    position: absolute; right: clamp(1.2rem, 5vw, 4rem); bottom: 2rem; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: .6rem;
+    color: #fff; text-decoration: none;
+    font-family: system-ui, sans-serif; font-size: .68rem; letter-spacing: .34em;
+    writing-mode: vertical-rl;
+  }
+  .scroll-cue span {
+    width: 1px; height: 64px; background: rgba(255,255,255,.35);
+    position: relative; overflow: hidden;
+  }
+  .scroll-cue span::after {
+    content: ""; position: absolute; left: 0; top: -40%; width: 100%; height: 40%;
+    background: #e5a83b; animation: scroll-drop 2.2s ease-in-out infinite;
+  }
+  @keyframes scroll-drop { 0% { top: -40%; } 60%, 100% { top: 110%; } }
+  .marquee {
+    overflow: hidden; padding: 1rem 0; background: #2f241d; color: #f7ead6;
+    font-family: system-ui, sans-serif; font-weight: 700; letter-spacing: .22em; font-size: .85rem;
+    white-space: nowrap;
+  }
+  .marquee-track { display: inline-flex; animation: marquee 28s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .section-head h2 { position: relative; display: inline-block; }
+  .section-head h2::after {
+    content: ""; position: absolute; left: 0; bottom: -.35rem; height: 3px; width: 100%;
+    background: linear-gradient(90deg, #245f8f, #e5a83b, #a63d40);
+    transform: scaleX(0); transform-origin: left; transition: transform 1s cubic-bezier(.2,.7,.2,1) .25s;
+    border-radius: 999px;
+  }
+  .section-head.is-visible h2::after { transform: scaleX(1); }
+  .gallery-grid { grid-auto-flow: column; grid-auto-columns: minmax(260px, 38%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .8rem; scrollbar-width: thin; }
+  .gallery-item { scroll-snap-align: start; cursor: zoom-in; }
+  @media (max-width: 720px) { .gallery-grid { grid-auto-columns: 82%; } }
+  .menu-filters { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.2rem; }
+  .filter-chip {
+    padding: .5rem 1.15rem; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    font-family: system-ui, sans-serif; font-weight: 700; font-size: .9rem;
+    transition: background .3s ease, color .3s ease, transform .3s ease, border-color .3s ease;
+  }
+  .filter-chip:hover { transform: translateY(-2px); border-color: var(--amber); }
+  .filter-chip.is-active { background: #2f241d; color: #f7ead6; border-color: #2f241d; }
+  .menu-category.is-hidden { display: none; }
+  .lightbox {
+    position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
+    padding: 1.5rem; background: rgba(20, 13, 8, .88);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    opacity: 0; transition: opacity .3s ease;
+  }
+  .lightbox[hidden] { display: none; }
+  .lightbox.is-open { opacity: 1; }
+  .lightbox figure { margin: 0; max-width: min(960px, 94vw); text-align: center; }
+  .lightbox img {
+    max-width: 100%; max-height: 82svh; border-radius: 1rem;
+    box-shadow: 0 30px 80px rgba(0,0,0,.5);
+    transform: scale(.96); transition: transform .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .lightbox.is-open img { transform: scale(1); }
+  .lightbox figcaption { margin-top: .9rem; color: #f7ead6; }
+  .lightbox-close {
+    position: absolute; top: 1rem; right: 1.2rem; width: 2.8rem; height: 2.8rem;
+    border-radius: 50%; border: 1px solid rgba(255,255,255,.4);
+    background: transparent; color: #fff; font-size: 1.5rem; cursor: pointer;
+  }
+  .back-to-top {
+    position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 20;
+    width: 3rem; height: 3rem; border-radius: 50%;
+    display: grid; place-items: center; text-decoration: none;
+    background: #2f241d; color: #f7ead6; font-family: system-ui, sans-serif; font-weight: 700;
+    box-shadow: 0 14px 30px rgba(47,36,29,.35);
+    opacity: 0; transform: translateY(16px); pointer-events: none;
+    transition: opacity .35s ease, transform .35s ease;
+  }
+  .back-to-top.is-visible { opacity: 1; transform: none; pointer-events: auto; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
     .reveal { opacity: 1; transform: none; }
