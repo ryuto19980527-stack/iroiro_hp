@@ -41,6 +41,8 @@ collections:
   - name: menu
     label: メニュー
     folder: src/content/menu
+    extension: json
+    format: json
     create: true
     slug: '{{slug}}'
     fields:
