@@ -15,6 +15,12 @@ const menu = Object.values(menuModules)
   .sort((a: any, b: any) => a.order - b.order);
 const categories = [...new Set(menu.map((item: any) => item.category))];
 
+const instagramModules = import.meta.glob('../content/instagram/*.json', { eager: true });
+const instagramPosts = Object.values(instagramModules)
+  .map((m: any) => m.default)
+  .filter((item: any) => item.url)
+  .sort((a: any, b: any) => (a.order ?? 99) - (b.order ?? 99));
+
 const galleryModules = import.meta.glob('../content/gallery/*.json', { eager: true });
 const gallery = Object.values(galleryModules)
   .map((m: any) => m.default)
@@ -156,6 +162,36 @@ const title = `${settings.shopName}｜南島原のステンドグラスカフェ
         ))}
       </section>
 
+      {(instagramPosts.length > 0 || settings.instagramUrl) && (
+        <section class="section instagram" id="instagram" aria-labelledby="instagram-title">
+          <div class="section-head">
+            <p class="eyebrow dark">INSTAGRAM</p>
+            <h2 id="instagram-title">Instagram</h2>
+            <p>日々のお店の様子や新作メニューはInstagramでもお知らせしています。</p>
+          </div>
+          {instagramPosts.length > 0 && (
+            <div class="instagram-grid">
+              {instagramPosts.map((post: any) => (
+                <blockquote
+                  class="instagram-media"
+                  data-instgrm-permalink={post.url}
+                  data-instgrm-version="14"
+                  style="background:#fff;border:1px solid var(--line);border-radius:1.1rem;margin:0;min-width:280px;padding:0;width:100%;"
+                >
+                  <a href={post.url} target="_blank" rel="noreferrer">Instagramで投稿を見る</a>
+                </blockquote>
+              ))}
+            </div>
+          )}
+          {settings.instagramUrl && (
+            <p class="instagram-follow">
+              <a class="button primary" href={settings.instagramUrl} target="_blank" rel="noreferrer">Instagramをフォローする</a>
+            </p>
+          )}
+          <script async src="https://www.instagram.com/embed.js"></script>
+        </section>
+      )}
+
       <section class="section access" id="access" aria-labelledby="access-title">
         <div class="access-card">
           <div>
@@ -191,7 +227,7 @@ const title = `${settings.shopName}｜南島原のステンドグラスカフェ
     <a class="back-to-top" href="#top" aria-label="ページの先頭へ戻る">↑</a>
     <script>
       const revealTargets = document.querySelectorAll(
-        '.section-head, .news-card, .about-grid > div, .gallery-item, .menu-category > h3, .menu-card, .access-card'
+        '.section-head, .news-card, .instagram-grid > *, .about-grid > div, .gallery-item, .menu-category > h3, .menu-card, .access-card'
       );
       revealTargets.forEach((el, i) => {
         el.classList.add('reveal');
@@ -529,6 +565,9 @@ const title = `${settings.shopName}｜南島原のステンドグラスカフェ
     transition: opacity .35s ease, transform .35s ease;
   }
   .back-to-top.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+  .instagram { border-top: 1px solid var(--line); }
+  .instagram-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; align-items: start; }
+  .instagram-follow { margin-top: 1.6rem; text-align: center; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
     .reveal { opacity: 1; transform: none; }
