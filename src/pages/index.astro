@@ -1,7 +1,10 @@
 ---
 import settings from '../content/settings.json';
 import instagramData from '../content/instagram/posts.json';
-const instagramPosts = (instagramData.posts ?? []).filter((url: string) => /^https:\/\/www\.instagram\.com\/(p|reel)\//.test(url)).slice(0, 6);
+const instagramPosts = (instagramData.posts ?? [])
+  .map((post: any) => (typeof post === 'string' ? { url: post } : post))
+  .filter((post: any) => /^https:\/\/www\.instagram\.com\/(p|reel)\//.test(post?.url ?? ''))
+  .slice(0, 9);
 const instagramProfileUrl = `https://www.instagram.com/${instagramData.username}/`;
 const uploadModules = import.meta.glob('../assets/uploads/*.{webp,jpg,jpeg,png,svg}', { eager: true });
 const resolveUpload = (imagePath?: string) => {
@@ -192,12 +195,12 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
             {instagramData.isTest && <p class="instagram-test-note">※テスト表示中（@{instagramData.username} の投稿で確認しています）</p>}
           </div>
           <div class="instagram-grid">
-            {instagramPosts.map((url: string) => (
-              <div class="instagram-embed">
-                <blockquote class="instagram-media" data-instgrm-permalink={url} data-instgrm-version="14">
-                  <a href={url} target="_blank" rel="noreferrer">Instagramで投稿を見る</a>
-                </blockquote>
-              </div>
+            {instagramPosts.map((post: any) => (
+              <button type="button" class="instagram-cell" data-instagram-post={post.url} aria-label="Instagramの投稿を開く">
+                {post.thumbnail && <img src={post.thumbnail} alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />}
+                {post.type === 'reel' && <span class="instagram-reel-badge" aria-hidden="true">▶</span>}
+                {post.type === 'carousel' && <span class="instagram-reel-badge" aria-hidden="true">▦</span>}
+              </button>
             ))}
           </div>
           <p class="instagram-follow">
@@ -247,6 +250,13 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
         <img alt="" />
         <figcaption></figcaption>
       </figure>
+    </div>
+    <div class="instagram-modal" hidden role="dialog" aria-modal="true" aria-label="Instagramの投稿">
+      <button type="button" class="instagram-modal-close" aria-label="閉じる">×</button>
+      <div class="instagram-modal-body">
+        <p class="instagram-modal-loading">読み込み中…</p>
+        <div class="instagram-modal-embed"></div>
+      </div>
     </div>
     <a class="back-to-top" href="#top" aria-label="ページの先頭へ戻る">↑</a>
     <script>
@@ -358,6 +368,64 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
       };
       lightbox?.addEventListener('click', closeLightbox);
       window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+      // Instagram投稿ポップアップ
+      const igModal = document.querySelector('.instagram-modal');
+      const igEmbedBox = igModal?.querySelector('.instagram-modal-embed');
+      const igLoading = igModal?.querySelector('.instagram-modal-loading');
+      let igLoadTimer;
+      const closeIgModal = () => {
+        if (!igModal) return;
+        igModal.classList.remove('is-open');
+        document.body.style.overflow = '';
+        clearInterval(igLoadTimer);
+        setTimeout(() => {
+          igModal.hidden = true;
+          if (igEmbedBox) igEmbedBox.innerHTML = '';
+        }, 300);
+      };
+      document.querySelectorAll('[data-instagram-post]').forEach((cell) => {
+        cell.addEventListener('click', () => {
+          const url = cell.getAttribute('data-instagram-post');
+          if (!url || !igModal || !igEmbedBox) return;
+          igEmbedBox.innerHTML = '';
+          const quote = document.createElement('blockquote');
+          quote.className = 'instagram-media';
+          quote.setAttribute('data-instgrm-permalink', url);
+          quote.setAttribute('data-instgrm-version', '14');
+          const link = document.createElement('a');
+          link.href = url;
+          link.target = '_blank';
+          link.rel = 'noreferrer';
+          link.textContent = 'Instagramで投稿を見る';
+          quote.appendChild(link);
+          igEmbedBox.appendChild(quote);
+          if (igLoading) igLoading.hidden = false;
+          igModal.hidden = false;
+          requestAnimationFrame(() => igModal.classList.add('is-open'));
+          document.body.style.overflow = 'hidden';
+          const processEmbed = () => window.instgrm?.Embeds?.process();
+          processEmbed();
+          // embed.js の読み込みが遅れた場合に備えて少し待って再処理し、iframe出現で読み込み表示を消す
+          let tries = 0;
+          clearInterval(igLoadTimer);
+          igLoadTimer = setInterval(() => {
+            tries += 1;
+            if (igEmbedBox.querySelector('iframe')) {
+              if (igLoading) igLoading.hidden = true;
+              clearInterval(igLoadTimer);
+            } else if (tries < 20) {
+              processEmbed();
+            } else {
+              if (igLoading) igLoading.textContent = '読み込めませんでした。下のリンクからInstagramでご覧ください。';
+              clearInterval(igLoadTimer);
+            }
+          }, 500);
+        });
+      });
+      igModal?.querySelector('.instagram-modal-close')?.addEventListener('click', closeIgModal);
+      igModal?.addEventListener('click', (e) => { if (e.target === igModal) closeIgModal(); });
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && igModal && !igModal.hidden) closeIgModal(); });
 
       // 先頭へ戻るボタン
       const backToTop = document.querySelector('.back-to-top');
@@ -776,18 +844,53 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
   .access::after { background: linear-gradient(180deg, rgba(244,223,236,.75), rgba(255,250,242,0)); }
   .instagram-test-note { font-size: .82rem; color: var(--muted); }
   .instagram-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-    gap: 1.2rem; align-items: start;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: .45rem; max-width: 620px; margin: 0 auto;
   }
-  .instagram-embed { min-width: 0; min-height: 420px; overflow: hidden; }
-  .instagram-embed .instagram-media {
+  .instagram-cell {
+    position: relative; aspect-ratio: 1; min-width: 0; min-height: 44px;
+    padding: 0; border: 0; border-radius: .7rem; overflow: hidden; cursor: pointer;
+    background: linear-gradient(135deg, #e5a83b, #c65d7b 55%, #245f8f);
+  }
+  .instagram-cell img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    transition: transform .35s cubic-bezier(.2,.7,.2,1);
+  }
+  @media (hover: hover) {
+    .instagram-cell:hover img { transform: scale(1.06); }
+  }
+  .instagram-reel-badge {
+    position: absolute; top: .45rem; right: .55rem; z-index: 1;
+    color: #fff; font-size: .85rem; line-height: 1;
+    text-shadow: 0 1px 6px rgba(0,0,0,.65); pointer-events: none;
+  }
+  .instagram-modal {
+    position: fixed; inset: 0; z-index: 60; display: grid; place-items: center;
+    padding: 1rem; background: rgba(20, 13, 8, .88);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    opacity: 0; transition: opacity .3s ease; overflow-y: auto;
+  }
+  .instagram-modal[hidden] { display: none; }
+  .instagram-modal.is-open { opacity: 1; }
+  .instagram-modal-body { width: min(440px, 100%); margin: auto; }
+  .instagram-modal-loading { color: #f7ead6; text-align: center; margin: 0 0 .8rem; }
+  .instagram-modal-loading[hidden] { display: none; }
+  .instagram-modal-embed { min-width: 0; }
+  .instagram-modal-embed .instagram-media {
     width: 100% !important; min-width: 0 !important; max-width: 100% !important;
-    margin: 0 !important;
+    margin: 0 auto !important;
   }
-  .instagram-embed blockquote a {
-    display: flex; align-items: center; justify-content: center; min-height: 420px;
-    border: 1px dashed rgba(196,123,36,.45); border-radius: 1rem; color: var(--muted);
-    text-decoration: none; padding: 1rem; text-align: center;
+  .instagram-modal-embed blockquote a {
+    display: flex; align-items: center; justify-content: center; min-height: 300px;
+    border: 1px dashed rgba(247,234,214,.5); border-radius: 1rem; color: #f7ead6;
+    text-decoration: none; padding: 1rem; text-align: center; background: rgba(255,250,242,.08);
+  }
+  .instagram-modal-close {
+    position: fixed; top: 1rem; right: 1.2rem; z-index: 1;
+    width: 3rem; height: 3rem; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.4);
+    background: rgba(20,13,8,.5); color: #fff; font-size: 1.5rem; cursor: pointer;
   }
   .instagram-follow { margin-top: 1.6rem; text-align: center; }
   /* --- モンキーテスト修正 --- */
