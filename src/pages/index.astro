@@ -13,7 +13,16 @@ const resolveUpload = (imagePath?: string) => {
   const mod: any = Object.entries(uploadModules).find(([path]) => path.endsWith(`/${fileName}`))?.[1];
   return mod?.default;
 };
-const hero = resolveUpload(settings.heroImage) ?? resolveUpload('/src/assets/uploads/hero.svg');
+const heroSlideDefs = (Array.isArray((settings as any).heroImages) && (settings as any).heroImages.length > 0)
+  ? (settings as any).heroImages
+  : [{ image: settings.heroImage, alt: settings.heroAlt }];
+const heroSlides = heroSlideDefs
+  .map((slide: any) => ({ src: resolveUpload(slide?.image)?.src, alt: slide?.alt || settings.heroAlt || '' }))
+  .filter((slide: any) => slide.src);
+if (heroSlides.length === 0) {
+  const fallback = resolveUpload('/src/assets/uploads/hero.svg');
+  if (fallback) heroSlides.push({ src: fallback.src, alt: settings.heroAlt || '' });
+}
 
 const menuModules = import.meta.glob('../content/menu/*.json', { eager: true });
 const menu = Object.values(menuModules)
@@ -66,7 +75,24 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
     <main id="top">
       <section class="hero">
         <div class="hero-photo">
-          <img src={hero.src} alt={settings.heroAlt} loading="eager" />
+          <div class="hero-slider" data-hero-slider>
+            <div class="hero-track">
+              {heroSlides.map((slide: any, i: number) => (
+                <figure class="hero-slide">
+                  <img src={slide.src} alt={slide.alt} loading={i === 0 ? 'eager' : 'lazy'} draggable="false" />
+                </figure>
+              ))}
+            </div>
+            {heroSlides.length > 1 && (
+              <div class="hero-dots" role="tablist" aria-label="トップ写真の切り替え">
+                {heroSlides.map((_: any, i: number) => (
+                  <button type="button" class:list={['hero-dot', { 'is-active': i === 0 }]} data-hero-dot={i} aria-label={`${i + 1}枚目の写真を表示`}>
+                    <span aria-hidden="true"></span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
         <div class="hero-copy">
           <p class="eyebrow">MINAMISHIMABARA, NAGASAKI</p>
@@ -411,6 +437,60 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
       igModal?.querySelector('.instagram-modal-close')?.addEventListener('click', closeIgModal);
       igModal?.addEventListener('click', (e) => { if (e.target === igModal) closeIgModal(); });
       window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && igModal && !igModal.hidden) closeIgModal(); });
+
+
+      // トップ写真スライダー（自動送り＋ドット＋スワイプ、矢印なし）
+      const heroSlider = document.querySelector('[data-hero-slider]');
+      if (heroSlider) {
+        const track = heroSlider.querySelector('.hero-track');
+        const slides = heroSlider.querySelectorAll('.hero-slide');
+        const dots = heroSlider.querySelectorAll('[data-hero-dot]');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let index = 0;
+        let timer = null;
+        let resumeTimer = null;
+        let dragging = false;
+        const show = (i) => {
+          index = (i + slides.length) % slides.length;
+          if (track) track.style.transform = `translateX(-${index * 100}%)`;
+          dots.forEach((dot, di) => dot.classList.toggle('is-active', di === index));
+        };
+        const stopAuto = () => { if (timer) { clearInterval(timer); timer = null; } };
+        const startAuto = () => {
+          stopAuto();
+          if (reduceMotion || slides.length < 2 || document.hidden || dragging) return;
+          timer = setInterval(() => show(index + 1), 4500);
+        };
+        const pauseThenResume = () => {
+          stopAuto();
+          clearTimeout(resumeTimer);
+          resumeTimer = setTimeout(startAuto, 8000);
+        };
+        dots.forEach((dot) => {
+          dot.addEventListener('click', () => { show(Number(dot.dataset.heroDot)); pauseThenResume(); });
+        });
+        heroSlider.addEventListener('mouseenter', stopAuto);
+        heroSlider.addEventListener('mouseleave', startAuto);
+        heroSlider.addEventListener('focusin', stopAuto);
+        heroSlider.addEventListener('focusout', startAuto);
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) stopAuto(); else startAuto();
+        });
+        let startX = null;
+        heroSlider.addEventListener('pointerdown', (e) => {
+          startX = e.clientX; dragging = true; stopAuto();
+        });
+        heroSlider.addEventListener('pointerup', (e) => {
+          if (startX === null) return;
+          const dx = e.clientX - startX;
+          startX = null; dragging = false;
+          if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
+          pauseThenResume();
+        });
+        heroSlider.addEventListener('pointercancel', () => { startX = null; dragging = false; pauseThenResume(); });
+        show(0);
+        startAuto();
+      }
 
       // 先頭へ戻るボタン
       const backToTop = document.querySelector('.back-to-top');
@@ -977,5 +1057,36 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
     .hero-photo img { height: auto; max-height: 52svh; }
     .hero-copy { padding: 1.5rem 1.25rem 2.4rem; }
     .hero h1 { font-size: clamp(1.9rem, 8.5vw, 2.6rem); }
+  }
+
+  /* --- トップ写真スライダー: 枠なしフルブリード＋ドット --- */
+  .hero-photo { padding: 0; background: none; display: block; }
+  .hero-slider { position: relative; height: 100%; min-height: 540px; overflow: hidden; touch-action: pan-y; }
+  .hero-track { display: flex; height: 100%; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+  .hero-slide { flex: 0 0 100%; margin: 0; height: 100%; min-width: 0; }
+  .hero-slide img {
+    position: static; display: block; width: 100%; height: 100%;
+    max-height: none; object-fit: cover; object-position: center;
+    filter: none; user-select: none; -webkit-user-drag: none;
+  }
+  .hero-dots {
+    position: absolute; left: 0; right: 0; bottom: .35rem; z-index: 2;
+    display: flex; justify-content: center; gap: .15rem;
+  }
+  .hero-dot {
+    width: 44px; height: 44px; padding: 0; border: 0; background: transparent;
+    display: grid; place-items: center; cursor: pointer;
+  }
+  .hero-dot span {
+    width: 10px; height: 10px; border-radius: 999px;
+    background: rgba(255,255,255,.65);
+    box-shadow: 0 1px 5px rgba(0,0,0,.45);
+    transition: width .35s ease, background .35s ease;
+  }
+  .hero-dot.is-active span { width: 26px; background: #fff; }
+  @media (max-width: 860px) {
+    .hero-photo { padding: 0; }
+    .hero-slider { height: auto; min-height: 0; aspect-ratio: 4 / 3; }
+    .hero-slide img { height: 100%; max-height: none; }
   }
 </style>

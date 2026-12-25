@@ -23,11 +23,16 @@ collections:
         fields:
           - { label: 店名, name: shopName, widget: string }
           - { label: キャッチコピー, name: catchcopy, widget: string }
-          - label: トップの写真
-            name: heroImage
-            widget: image
-            hint: 横長の写真がおすすめです。1枚5MB以内を目安にしてください。
-          - { label: トップ写真の説明, name: heroAlt, widget: string, hint: 例：ステンドグラスから光が差し込む店内 }
+          - label: トップの写真（複数枚で自動スライド）
+            name: heroImages
+            widget: list
+            summary: '{{fields.alt}}'
+            hint: 写真を追加するとトップで自動スライド表示になります。並び替え・削除もできます。横長の写真がおすすめです。1枚5MB以内を目安にしてください。
+            fields:
+              - label: 写真
+                name: image
+                widget: image
+              - { label: 写真の説明, name: alt, widget: string, required: false, hint: 例：ステンドグラスから光が差し込む店内 }
           - { label: お店紹介の見出し, name: aboutTitle, widget: string }
           - { label: お店紹介の文章, name: aboutBody, widget: text }
           - { label: 営業時間, name: hours, widget: string, hint: 例：10:00〜17:00 }

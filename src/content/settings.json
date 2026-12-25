@@ -3,6 +3,20 @@
   "catchcopy": "光の色に包まれる、南島原の古民家カフェ。",
   "heroImage": "/src/assets/uploads/1000001907.jpg",
   "heroAlt": "ステンドグラスカフェの仮イメージイラスト",
+  "heroImages": [
+    {
+      "image": "/src/assets/uploads/1000001907.jpg",
+      "alt": "ステンドグラスカフェの仮イメージイラスト"
+    },
+    {
+      "image": "/src/assets/uploads/hero.svg",
+      "alt": "ステンドグラスの仮イメージ（スライド動作確認用の仮写真）"
+    },
+    {
+      "image": "/src/assets/uploads/hero-placeholder-2.svg",
+      "alt": "ステンドグラスの仮イメージ2（スライド動作確認用の仮写真）"
+    }
+  ],
   "aboutTitle": "ステンドグラスと、ゆっくり流れる時間",
   "aboutBody": "窓やランプに飾られたステンドグラスが、時間によって表情を変えます。コーヒーや手作りスイーツと一緒に、島原の光と風を感じながらゆっくりお過ごしください。\n\n※この文章はたたき台です。店主の言葉に差し替えてください。",
   "hours": "10:00〜17:00（要確認）",

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="ステンドグラスの仮イメージ">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf3dd"/><stop offset="1" stop-color="#f3ddba"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <g stroke="#3a2a20" stroke-width="10">
+    <path d="M180 920 V420 a220 220 0 0 1 440 0 V920 Z" fill="#2d6fa3"/>
+    <path d="M260 920 V450 a140 140 0 0 1 280 0 V920 Z" fill="#9fd0e8"/>
+    <path d="M580 920 V340 a220 220 0 0 1 440 0 V920 Z" fill="#e8b84b"/>
+    <path d="M660 920 V370 a140 140 0 0 1 280 0 V920 Z" fill="#fff0b8"/>
+    <path d="M980 920 V420 a220 220 0 0 1 440 0 V920 Z" fill="#5d8a5a"/>
+    <path d="M1060 920 V450 a140 140 0 0 1 280 0 V920 Z" fill="#cfe3ae"/>
+    <circle cx="800" cy="300" r="90" fill="#a63d40"/>
+    <circle cx="800" cy="300" r="48" fill="#e7a0a0"/>
+  </g>
+  <rect y="920" width="1600" height="80" fill="#3a2a20"/>
+</svg>
