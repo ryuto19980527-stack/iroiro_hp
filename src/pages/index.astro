@@ -1,5 +1,8 @@
 ---
 import settings from '../content/settings.json';
+import instagramData from '../content/instagram/posts.json';
+const instagramPosts = (instagramData.posts ?? []).filter((url: string) => /^https:\/\/www\.instagram\.com\/(p|reel)\//.test(url)).slice(0, 6);
+const instagramProfileUrl = `https://www.instagram.com/${instagramData.username}/`;
 const uploadModules = import.meta.glob('../assets/uploads/*.{webp,jpg,jpeg,png,svg}', { eager: true });
 const resolveUpload = (imagePath?: string) => {
   if (!imagePath) return undefined;
@@ -52,6 +55,7 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
         <a href="#about">お店について</a>
         {gallery.length > 0 && <a href="#gallery">ギャラリー</a>}
         <a href="#menu">メニュー</a>
+        {instagramPosts.length > 0 && <a href="#instagram">Instagram</a>}
         <a href="#access">アクセス</a>
       </nav>
     </header>
@@ -179,6 +183,29 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
         ))}
       </section>
 
+      {instagramPosts.length > 0 && (
+        <section class="section instagram" data-watermark="INSTAGRAM" id="instagram" aria-labelledby="instagram-title">
+          <div class="section-head">
+            <p class="eyebrow dark">INSTAGRAM</p>
+            <h2 id="instagram-title">Instagram</h2>
+            <p>最新の投稿を自動で表示しています。</p>
+            {instagramData.isTest && <p class="instagram-test-note">※テスト表示中（@{instagramData.username} の投稿で確認しています）</p>}
+          </div>
+          <div class="instagram-grid">
+            {instagramPosts.map((url: string) => (
+              <div class="instagram-embed">
+                <blockquote class="instagram-media" data-instgrm-permalink={url} data-instgrm-version="14">
+                  <a href={url} target="_blank" rel="noreferrer">Instagramで投稿を見る</a>
+                </blockquote>
+              </div>
+            ))}
+          </div>
+          <p class="instagram-follow">
+            <a class="button outline" href={instagramProfileUrl} target="_blank" rel="noreferrer">@{instagramData.username} をフォロー</a>
+          </p>
+        </section>
+      )}
+
       <section class="section access" data-watermark="ACCESS" id="access" aria-labelledby="access-title">
         <div class="access-card">
           <div>
@@ -208,6 +235,7 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
         <a href="#about">お店について</a>
         {gallery.length > 0 && <a href="#gallery">ギャラリー</a>}
         <a href="#menu">メニュー</a>
+        {instagramPosts.length > 0 && <a href="#instagram">Instagram</a>}
         <a href="#access">アクセス</a>
       </nav>
       <p class="footer-meta">{settings.hours}　／　{settings.closedDays}<br />{settings.address}</p>
@@ -337,6 +365,7 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
         backToTop?.classList.toggle('is-visible', window.scrollY > 700);
       }, { passive: true });
     </script>
+    {instagramPosts.length > 0 && <script async src="https://www.instagram.com/embed.js"></script>}
   </body>
 </html>
 
@@ -742,6 +771,25 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
   .footer-nav a { text-decoration: none; }
   .footer-meta { color: rgba(247,234,214,.78); font-size: .92rem; }
   .footer-copy { margin-top: 2.2rem; color: rgba(247,234,214,.5); font-family: system-ui, sans-serif; font-size: .8rem; }
+  /* --- Instagram自動反映（テスト） --- */
+  .instagram::after { background: linear-gradient(180deg, rgba(250,231,214,.8), rgba(244,223,236,.75)); }
+  .access::after { background: linear-gradient(180deg, rgba(244,223,236,.75), rgba(255,250,242,0)); }
+  .instagram-test-note { font-size: .82rem; color: var(--muted); }
+  .instagram-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 1.2rem; align-items: start;
+  }
+  .instagram-embed { min-width: 0; min-height: 420px; overflow: hidden; }
+  .instagram-embed .instagram-media {
+    width: 100% !important; min-width: 0 !important; max-width: 100% !important;
+    margin: 0 !important;
+  }
+  .instagram-embed blockquote a {
+    display: flex; align-items: center; justify-content: center; min-height: 420px;
+    border: 1px dashed rgba(196,123,36,.45); border-radius: 1rem; color: var(--muted);
+    text-decoration: none; padding: 1rem; text-align: center;
+  }
+  .instagram-follow { margin-top: 1.6rem; text-align: center; }
   /* --- モンキーテスト修正 --- */
   html, body { overflow-x: clip; }
   .section { scroll-margin-top: 4.5rem; }
