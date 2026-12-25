@@ -7,7 +7,7 @@ const resolveUpload = (imagePath?: string) => {
   const mod: any = Object.entries(uploadModules).find(([path]) => path.endsWith(`/${fileName}`))?.[1];
   return mod?.default;
 };
-const hero = resolveUpload(settings.heroImage);
+const hero = resolveUpload(settings.heroImage) ?? resolveUpload('/src/assets/uploads/hero.svg');
 
 const menuModules = import.meta.glob('../content/menu/*.json', { eager: true });
 const menu = Object.values(menuModules)
@@ -21,7 +21,8 @@ const gallery = Object.values(galleryModules)
   .map((item: any) => ({ ...item, image: resolveUpload(item.image) }))
   .filter((item: any) => item.image)
   .sort((a: any, b: any) => (a.order ?? 99) - (b.order ?? 99));
-const title = `${settings.shopName}｜南島原のステンドグラスカフェ`;
+const shopName = settings.shopName?.trim() || 'ステンドグラスカフェ';
+const title = `${shopName}｜南島原のステンドグラスカフェ`;
 ---
 
 <html lang="ja">
@@ -37,7 +38,7 @@ const title = `${settings.shopName}｜南島原のステンドグラスカフェ
   <body>
     <div class="intro" aria-hidden="true">
       <div class="intro-panels"><span></span><span></span><span></span><span></span><span></span></div>
-      <p class="intro-name">{settings.shopName}</p>
+      <p class="intro-name">{shopName}</p>
       <p class="intro-sub">STAINED GLASS CAFE</p>
     </div>
     <div class="scroll-progress" aria-hidden="true"></div>
@@ -45,11 +46,11 @@ const title = `${settings.shopName}｜南島原のステンドグラスカフェ
     <header class="site-header">
       <a class="brand" href="#top">
         <span class="brand-mark" aria-hidden="true"></span>
-        <span>{settings.shopName}</span>
+        <span>{shopName}</span>
       </a>
       <nav>
         <a href="#about">お店について</a>
-        <a href="#gallery">ギャラリー</a>
+        {gallery.length > 0 && <a href="#gallery">ギャラリー</a>}
         <a href="#menu">メニュー</a>
         <a href="#access">アクセス</a>
       </nav>
@@ -71,7 +72,7 @@ const title = `${settings.shopName}｜南島原のステンドグラスカフェ
         </div>
         <div class="hero-copy">
           <p class="eyebrow">MINAMISHIMABARA, NAGASAKI</p>
-          <p class="hero-shop">{settings.shopName}</p>
+          <p class="hero-shop">{shopName}</p>
           <h1>{settings.catchcopy}</h1>
           <p class="hero-meta">{settings.hours}　／　{settings.closedDays}</p>
           <div class="hero-actions">
@@ -114,7 +115,7 @@ const title = `${settings.shopName}｜南島原のステンドグラスカフェ
           <div>
             <p class="eyebrow dark">ABOUT</p>
             <h2 id="about-title">{settings.aboutTitle}</h2>
-            {settings.aboutBody.split('\n\n').map((paragraph) => <p>{paragraph}</p>)}
+            {(settings.aboutBody ?? '').split('\n\n').filter(Boolean).map((paragraph) => <p>{paragraph}</p>)}
           </div>
           <div class="glass-panel" aria-hidden="true">
             <span></span><span></span><span></span><span></span>
@@ -201,16 +202,16 @@ const title = `${settings.shopName}｜南島原のステンドグラスカフェ
 
     <footer>
       <p class="footer-eyebrow">STAINED GLASS CAFE</p>
-      <p class="footer-name">{settings.shopName}</p>
+      <p class="footer-name">{shopName}</p>
       <p>ステンドグラスの光と一緒に、ゆっくりどうぞ。</p>
       <nav class="footer-nav" aria-label="フッター">
         <a href="#about">お店について</a>
-        <a href="#gallery">ギャラリー</a>
+        {gallery.length > 0 && <a href="#gallery">ギャラリー</a>}
         <a href="#menu">メニュー</a>
         <a href="#access">アクセス</a>
       </nav>
       <p class="footer-meta">{settings.hours}　／　{settings.closedDays}<br />{settings.address}</p>
-      <p class="footer-copy">© {settings.shopName}</p>
+      <p class="footer-copy">© {shopName}</p>
     </footer>
     <div class="lightbox" hidden>
       <button type="button" class="lightbox-close" aria-label="閉じる">×</button>
@@ -534,7 +535,7 @@ const title = `${settings.shopName}｜南島原のステンドグラスカフェ
     white-space: nowrap;
   }
   .marquee-track { display: inline-flex; animation: marquee 28s linear infinite; }
-  .marquee:hover .marquee-track { animation-play-state: paused; }
+  @media (hover: hover) and (pointer: fine) { .marquee:hover .marquee-track { animation-play-state: paused; } }
   @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   .section-head h2 { position: relative; display: inline-block; }
   .section-head h2::after {
@@ -741,9 +742,34 @@ const title = `${settings.shopName}｜南島原のステンドグラスカフェ
   .footer-nav a { text-decoration: none; }
   .footer-meta { color: rgba(247,234,214,.78); font-size: .92rem; }
   .footer-copy { margin-top: 2.2rem; color: rgba(247,234,214,.5); font-family: system-ui, sans-serif; font-size: .8rem; }
+  /* --- モンキーテスト修正 --- */
+  html, body { overflow-x: clip; }
+  .section { scroll-margin-top: 4.5rem; }
+  .section::before { max-width: 100%; overflow: hidden; }
+  nav a, .footer-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .filter-chip { min-height: 44px; }
+  .button { min-height: 48px; }
+  .lightbox-close { width: 3rem; height: 3rem; }
+  .hero-shop, .footer-name, .intro-name, h1, h2, .menu-card h4, .gallery-item figcaption {
+    overflow-wrap: anywhere;
+  }
+  .hero-copy { max-width: min(760px, 100vw); }
+  .menu-card { min-width: 0; }
+  .menu-body { min-width: 0; }
+  .gallery-item figcaption { max-height: 45%; overflow: hidden; }
+  @media (max-width: 900px) { .hero-vertical { display: none; } }
+  @media (max-width: 420px) {
+    .hero-badge { width: 78px; top: 5.4rem; }
+    .scroll-cue { right: .9rem; bottom: 1.2rem; }
+    .hero-copy { padding-right: 3.2rem; }
+    .news-card { grid-template-columns: 1fr; gap: .4rem; }
+    dl div { grid-template-columns: 5.2rem 1fr; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .intro { display: none; }
     .cursor-glow { display: none; }
+    .marquee-track { animation: none; }
+    .hero-badge svg, .noren span, .hero-orb { animation: none; }
     *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
     .reveal { opacity: 1; transform: none; }
     html { scroll-behavior: auto; }
