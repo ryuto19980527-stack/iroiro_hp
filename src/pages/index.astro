@@ -512,6 +512,9 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
     --blue: #245f8f;
     --green: #4d7a52;
     --line: #e4d4bf;
+    --font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP",
+      "Yu Gothic UI", "Yu Gothic", Meiryo, system-ui, -apple-system,
+      "Segoe UI", Roboto, sans-serif;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -519,8 +522,10 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
     margin: 0;
     color: var(--ink);
     background: var(--paper);
-    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
-    line-height: 1.8;
+    font-family: var(--font-sans);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
   a { color: inherit; }
   .site-header {
@@ -549,17 +554,17 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
   @keyframes slow-zoom { from { transform: scale(1.06); } to { transform: scale(1); } }
   .hero-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(253,248,239,.55), transparent 38%); }
   .hero-copy { position: relative; width: min(700px, 92vw); margin: 0 0 clamp(2rem, 6vw, 4rem) clamp(.8rem, 4vw, 3.5rem); padding: clamp(1.4rem, 4vw, 2.4rem); border-radius: 24px; background: rgba(253,248,239,.82); backdrop-filter: blur(8px); box-shadow: 0 18px 44px rgba(83,52,24,.16); }
-  .eyebrow { margin: 0 0 .7rem; font-family: system-ui, sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .28em; }
+  .eyebrow { margin: 0 0 .7rem; font-family: var(--font-sans); font-size: .78rem; font-weight: 700; letter-spacing: .28em; }
   .eyebrow.dark { color: var(--amber); }
   h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 4.6rem); line-height: 1.28; letter-spacing: .03em; text-wrap: balance; }
   h2 { margin: 0 0 1rem; font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.35; }
   h3, h4 { line-height: 1.45; }
-  .hero-meta { margin: 1.2rem 0 0; font-family: system-ui, sans-serif; }
+  .hero-meta { margin: 1.2rem 0 0; font-family: var(--font-sans); }
   .hero-actions, .access-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
   .button {
     display: inline-flex; align-items: center; justify-content: center;
     padding: .78rem 1.35rem; border-radius: 999px; text-decoration: none;
-    font-family: system-ui, sans-serif; font-weight: 700;
+    font-family: var(--font-sans); font-weight: 700;
   }
   .button.primary { background: #e5a83b; color: #2c1c0d; }
   .button.ghost { border: 1px solid rgba(44,28,13,.45); color: #2c1c0d; background: rgba(255,255,255,.55); backdrop-filter: blur(6px); }
@@ -572,7 +577,7 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
     display: grid; grid-template-columns: 8rem 1fr; gap: 1.5rem;
     padding: 1.4rem; border: 1px solid var(--line); border-radius: 1.2rem; background: #fff;
   }
-  .news-card time { color: var(--amber); font-family: system-ui, sans-serif; font-weight: 700; }
+  .news-card time { color: var(--amber); font-family: var(--font-sans); font-weight: 700; }
   .news-card h3, .news-card p { margin: 0; }
   .about { border-top: 1px solid var(--line); }
   .about-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
@@ -614,9 +619,9 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
   .menu-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
   .menu-card h4, .menu-card p { margin: 0; }
   .menu-card p { color: var(--muted); font-size: .94rem; }
-  .badge { padding: .12rem .55rem; border-radius: 999px; background: #f7dfae; color: #7a4b08; font-family: system-ui, sans-serif; font-size: .75rem; font-weight: 700; }
+  .badge { padding: .12rem .55rem; border-radius: 999px; background: #f7dfae; color: #7a4b08; font-family: var(--font-sans); font-size: .75rem; font-weight: 700; }
   .badge.muted { background: #eee5da; color: #75665c; }
-  .price { white-space: nowrap; font-family: system-ui, sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--ink) !important; }
+  .price { white-space: nowrap; font-family: var(--font-sans); font-size: 1.1rem; font-weight: 800; color: var(--ink) !important; }
   .access-card {
     display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;
     padding: clamp(1.5rem, 4vw, 2.6rem); border-radius: 1.5rem;
@@ -624,7 +629,7 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
   }
   dl { margin: 0; }
   dl div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: .55rem 0; border-bottom: 1px dashed var(--line); }
-  dt { color: var(--muted); font-family: system-ui, sans-serif; font-weight: 700; }
+  dt { color: var(--muted); font-family: var(--font-sans); font-weight: 700; }
   dd { margin: 0; }
   footer { padding: 2.5rem 1rem; text-align: center; color: #f7ead6; background: #2f241d; }
   footer p { margin: .2rem 0; }
@@ -679,7 +684,7 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
     position: absolute; right: clamp(1.2rem, 5vw, 4rem); bottom: 2rem; z-index: 2;
     display: flex; flex-direction: column; align-items: center; gap: .6rem;
     color: #5a3d1c; text-decoration: none;
-    font-family: system-ui, sans-serif; font-size: .68rem; letter-spacing: .34em;
+    font-family: var(--font-sans); font-size: .68rem; letter-spacing: .34em;
     writing-mode: vertical-rl;
   }
   .scroll-cue span {
@@ -693,7 +698,7 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
   @keyframes scroll-drop { 0% { top: -40%; } 60%, 100% { top: 110%; } }
   .marquee {
     overflow: hidden; padding: 1rem 0; background: #2f241d; color: #f7ead6;
-    font-family: system-ui, sans-serif; font-weight: 700; letter-spacing: .22em; font-size: .85rem;
+    font-family: var(--font-sans); font-weight: 700; letter-spacing: .22em; font-size: .85rem;
     white-space: nowrap;
   }
   .marquee-track { display: inline-flex; animation: marquee 28s linear infinite; }
@@ -714,7 +719,7 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
   .filter-chip {
     padding: .5rem 1.15rem; border-radius: 999px; cursor: pointer;
     border: 1px solid var(--line); background: #fff; color: var(--ink);
-    font-family: system-ui, sans-serif; font-weight: 700; font-size: .9rem;
+    font-family: var(--font-sans); font-weight: 700; font-size: .9rem;
     transition: background .3s ease, color .3s ease, transform .3s ease, border-color .3s ease;
   }
   .filter-chip:hover { transform: translateY(-2px); border-color: var(--amber); }
@@ -745,7 +750,7 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
     position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 20;
     width: 3rem; height: 3rem; border-radius: 50%;
     display: grid; place-items: center; text-decoration: none;
-    background: #2f241d; color: #f7ead6; font-family: system-ui, sans-serif; font-weight: 700;
+    background: #2f241d; color: #f7ead6; font-family: var(--font-sans); font-weight: 700;
     box-shadow: 0 14px 30px rgba(47,36,29,.35);
     opacity: 0; transform: translateY(16px); pointer-events: none;
     transition: opacity .35s ease, transform .35s ease;
@@ -781,7 +786,7 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
     animation: intro-name-in 1s cubic-bezier(.2,.7,.2,1) both;
   }
   .intro-sub {
-    position: relative; margin: .6rem 0 0; font-family: system-ui, sans-serif;
+    position: relative; margin: .6rem 0 0; font-family: var(--font-sans);
     font-size: .75rem; font-weight: 700; letter-spacing: .5em; text-indent: .5em;
     animation: intro-name-in 1s cubic-bezier(.2,.7,.2,1) .15s both;
   }
@@ -798,7 +803,7 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
   }
   @media (hover: none) { .cursor-glow { display: none; } }
   .hero-shop {
-    margin: 0 0 .4rem; font-family: system-ui, sans-serif; font-weight: 800;
+    margin: 0 0 .4rem; font-family: var(--font-sans); font-weight: 800;
     font-size: clamp(1rem, 2.4vw, 1.35rem); letter-spacing: .42em;
     color: #a86a12;
   }
@@ -827,7 +832,7 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
   }
   .hero-badge svg { position: absolute; inset: 0; }
   .hero-badge text {
-    font-family: system-ui, sans-serif; font-size: 10.5px; font-weight: 700;
+    font-family: var(--font-sans); font-size: 10.5px; font-weight: 700;
     letter-spacing: 2.6px; fill: #5a3d1c;
   }
   @keyframes badge-spin { to { transform: rotate(360deg); } }
@@ -858,7 +863,7 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
   .section { position: relative; }
   .section::before {
     content: attr(data-watermark); position: absolute; top: 1.2rem; right: -.5rem; z-index: -1;
-    font-family: system-ui, sans-serif; font-weight: 900; line-height: 1;
+    font-family: var(--font-sans); font-weight: 900; line-height: 1;
     font-size: clamp(4.2rem, 13vw, 10rem); letter-spacing: .02em;
     color: transparent; -webkit-text-stroke: 1px rgba(196,123,36,.20);
     pointer-events: none; user-select: none;
@@ -898,12 +903,12 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
       radial-gradient(560px 300px at 84% 0%, rgba(45,111,163,.30), transparent 65%),
       #2f241d;
   }
-  .footer-eyebrow { font-family: system-ui, sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: .5em; text-indent: .5em; color: #e5a83b; }
+  .footer-eyebrow { font-family: var(--font-sans); font-size: .72rem; font-weight: 700; letter-spacing: .5em; text-indent: .5em; color: #e5a83b; }
   .footer-name { font-size: clamp(2.2rem, 7vw, 4.2rem); font-weight: 700; letter-spacing: .06em; line-height: 1.25; }
   .footer-nav { display: flex; justify-content: center; gap: 1.6rem; flex-wrap: wrap; margin: 1.8rem 0; }
   .footer-nav a { text-decoration: none; }
   .footer-meta { color: rgba(247,234,214,.78); font-size: .92rem; }
-  .footer-copy { margin-top: 2.2rem; color: rgba(247,234,214,.5); font-family: system-ui, sans-serif; font-size: .8rem; }
+  .footer-copy { margin-top: 2.2rem; color: rgba(247,234,214,.5); font-family: var(--font-sans); font-size: .8rem; }
   /* --- Instagram自動反映（テスト） --- */
   .instagram::after { background: linear-gradient(180deg, rgba(250,231,214,.8), rgba(244,223,236,.75)); }
   .access::after { background: linear-gradient(180deg, rgba(244,223,236,.75), rgba(255,250,242,0)); }
@@ -1089,4 +1094,16 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
     .hero-slider { height: auto; min-height: 0; aspect-ratio: 4 / 3; }
     .hero-slide img { height: 100%; max-height: none; }
   }
+
+  /* --- 全体ゴシック体 --- */
+  button, input, select, textarea { font-family: inherit; }
+  h1, h2 { font-weight: 800; letter-spacing: .01em; }
+  h1 { line-height: 1.4; }
+  h2 { line-height: 1.45; }
+  h3, h4 { font-weight: 700; letter-spacing: .01em; }
+  .brand, .footer-name, .intro-name { font-weight: 800; }
+  .footer-name { letter-spacing: .03em; }
+  .intro-name { letter-spacing: .04em; }
+  .hero-shop { letter-spacing: .32em; }
+  nav, .footer-nav { font-weight: 500; }
 </style>
