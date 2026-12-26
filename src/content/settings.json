@@ -5,25 +5,25 @@
   "heroAlt": "ステンドグラスカフェの仮イメージイラスト",
   "heroImages": [
     {
-      "image": "/src/assets/uploads/1000001907.jpg",
-      "alt": "ステンドグラスカフェの仮イメージイラスト"
+      "image": "/src/assets/uploads/ig-6.jpg",
+      "alt": "ステンドグラスのランプ"
     },
     {
-      "image": "/src/assets/uploads/hero.svg",
-      "alt": "ステンドグラスの仮イメージ（スライド動作確認用の仮写真）"
+      "image": "/src/assets/uploads/ig-8.jpg",
+      "alt": "店内の様子"
     },
     {
-      "image": "/src/assets/uploads/hero-placeholder-2.svg",
-      "alt": "ステンドグラスの仮イメージ2（スライド動作確認用の仮写真）"
+      "image": "/src/assets/uploads/ig-2.jpg",
+      "alt": "店内の展示"
     }
   ],
   "aboutTitle": "ステンドグラスと、ゆっくり流れる時間",
   "aboutBody": "窓やランプに飾られたステンドグラスが、時間によって表情を変えます。コーヒーや手作りスイーツと一緒に、島原の光と風を感じながらゆっくりお過ごしください。\n\n※この文章はたたき台です。店主の言葉に差し替えてください。",
-  "hours": "10:00〜17:00（要確認）",
+  "hours": "11:30〜19:00（ランチL.O.14:00）",
   "closedDays": "定休日：要確認",
-  "address": "長崎県南島原市（住所要確認）",
-  "parking": "駐車場：要確認",
-  "phone": "",
-  "instagramUrl": "",
-  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E5%8D%97%E5%B3%B6%E5%8E%9F%E5%B8%82+%E3%82%AB%E3%83%95%E3%82%A7"
+  "address": "長崎県南島原市深江町戊3951-86",
+  "parking": "駐車場：4台",
+  "phone": "090-3852-1774",
+  "instagramUrl": "https://www.instagram.com/iroiro.grasss/",
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E5%B4%8E%E7%9C%8C%E5%8D%97%E5%B3%B6%E5%8E%9F%E5%B8%82%E6%B7%B1%E6%B1%9F%E7%94%BA%E6%88%8A3951-86"
 }

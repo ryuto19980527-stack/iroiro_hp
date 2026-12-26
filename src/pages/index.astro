@@ -1,5 +1,6 @@
 ---
 import settings from '../content/settings.json';
+import { logoDataUri } from '../content/logo-data';
 import instagramData from '../content/instagram/posts.json';
 const instagramPosts = (instagramData.posts ?? [])
   .map((post: any) => (typeof post === 'string' ? { url: post } : post))
@@ -36,6 +37,10 @@ const gallery = Object.values(galleryModules)
   .map((item: any) => ({ ...item, image: resolveUpload(item.image) }))
   .filter((item: any) => item.image)
   .sort((a: any, b: any) => (a.order ?? 99) - (b.order ?? 99));
+const logoImage = resolveUpload('/src/assets/uploads/logo-intro.png');
+const stainedWindow = resolveUpload('/src/assets/uploads/stained-overlay.png');
+const galleryPanes = [0,1,2].map(i => gallery[i]?.image?.src ?? heroSlides[i % heroSlides.length]?.src);
+const aboutImage = resolveUpload((settings as any).aboutImage);
 const shopName = settings.shopName?.trim() || 'ステンドグラスカフェ';
 const title = `${shopName}｜南島原のステンドグラスカフェ`;
 ---
@@ -51,36 +56,24 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
     <meta property="og:type" content="website" />
   </head>
   <body>
-    <div class="intro" aria-hidden="true" title="タップでスキップ">
-      <div class="intro-door intro-door-left">
-        <div class="intro-glass"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="intro-medallion"></div>
-        <div class="intro-handle"></div>
-      </div>
-      <div class="intro-door intro-door-right">
-        <div class="intro-glass"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="intro-medallion"></div>
-        <div class="intro-handle"></div>
-      </div>
-      <div class="intro-light"></div>
-      <div class="intro-center-glow"></div>
-      <p class="intro-name">{shopName}</p>
+    <div class="intro intro-logo" aria-hidden="true" title="タップでスキップ">
+      <img class="intro-logo-img" src={logoDataUri} alt="" />
     </div>
     <div class="intro-veil" aria-hidden="true"></div>
     <script is:inline>document.documentElement.classList.add('intro-lock');window.setTimeout(function(){document.documentElement.classList.remove('intro-lock')},3300);</script>
     <div class="scroll-progress" aria-hidden="true"></div>
     <div class="cursor-glow" aria-hidden="true"></div>
     <header class="site-header">
-      <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>{shopName}</span>
+      <a class="brand" href="#top" aria-label={shopName}>
+        <img class="brand-logo" src={logoDataUri} alt={shopName} />
       </a>
-      <nav>
+      <nav class="header-nav" aria-label="サイト内メニュー">
+        <a href="#news">お知らせ</a>
         <a href="#about">お店について</a>
         {gallery.length > 0 && <a href="#gallery">ギャラリー</a>}
         <a href="#menu">メニュー</a>
-        {instagramPosts.length > 0 && <a href="#instagram">Instagram</a>}
-        <a href="#access">アクセス</a>
+        {instagramPosts.length > 0 && <a class="nav-icon-link" href="https://www.instagram.com/iroiro.grasss/" target="_blank" rel="noreferrer" aria-label="Instagramを開く"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".5" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="url(#igGrad)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="url(#igGrad)" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.5" fill="#d62976"/></svg></a>}
+        <a href={settings.googleMapsUrl} target="_blank" rel="noreferrer" aria-label="Googleマップを開く"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="gmClip"><path d="M12 22.2S3.8 15.4 3.8 9.6a8.2 8.2 0 0 1 16.4 0C20.2 15.4 12 22.2 12 22.2Z"/></clipPath><filter id="gmBlur"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g clip-path="url(#gmClip)"><g filter="url(#gmBlur)"><circle cx="5" cy="4" r="7" fill="#4285f4"/><circle cx="19" cy="4" r="7" fill="#ea4335"/><circle cx="20" cy="13" r="6" fill="#fbbc04"/><circle cx="12" cy="21" r="8" fill="#34a853"/><circle cx="4" cy="14" r="5" fill="#34a853" opacity=".7"/></g></g><circle cx="12" cy="9.6" r="3.6" fill="#fff"/></svg></a>
       </nav>
     </header>
 
@@ -104,18 +97,11 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
                 ))}
               </div>
             )}
+            <div class="hero-caption">
+              <h1>{shopName}</h1>
+              <p>南島原のステンドグラスカフェ。光とコーヒーでゆっくり。</p>
+            </div>
           </div>
-        </div>
-        <div class="hero-copy">
-          <p class="eyebrow">MINAMISHIMABARA, NAGASAKI</p>
-          <p class="hero-shop">{shopName}</p>
-          <h1>{settings.catchcopy}</h1>
-          <p class="hero-meta">{settings.hours}　／　{settings.closedDays}</p>
-          <div class="hero-actions">
-            <a class="button primary" href="#menu">メニューを見る</a>
-            <a class="button ghost" href="#access">アクセス</a>
-          </div>
-          <p class="draft-note">※写真・店名・メニューはたたき台です</p>
         </div>
       </section>
 
@@ -131,7 +117,7 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
         <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
 
-      <section class="section news" data-watermark="NEWS" aria-labelledby="news-title">
+      <section class="section news" id="news" data-watermark="NEWS" aria-labelledby="news-title">
         <div class="section-head">
           <p class="eyebrow dark">NEWS</p>
           <h2 id="news-title">お知らせ</h2>
@@ -152,9 +138,11 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
             <h2 id="about-title">{settings.aboutTitle}</h2>
             {(settings.aboutBody ?? '').split('\n\n').filter(Boolean).map((paragraph) => <p>{paragraph}</p>)}
           </div>
-          <div class="glass-panel" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span>
+          <div class="stained-gallery about-stained">
+            {galleryPanes.map((src: string, i: number) => src && (
+              <img class:list={['under-photo', `under-${i + 1}`]} src={src} alt={gallery[i]?.caption || 'カフェの写真'} loading="lazy" />
+            ))}
+            <img class="stained-overlay" src={stainedWindow?.src} alt="ステンドグラスの窓" loading="lazy" />
           </div>
         </div>
       </section>
@@ -166,10 +154,10 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
             <h2 id="gallery-title">ギャラリー</h2>
             <p>外観やステンドグラス、店内の様子をご紹介します。</p>
           </div>
-          <div class="gallery-grid">
-            {gallery.map((item: any) => (
-              <figure class="gallery-item" data-lightbox>
-                <img src={item.image.src} alt={item.caption || 'カフェの写真'} loading="lazy" />
+          <div class="photo-grid">
+            {gallery.map((item: any) => item.image && (
+              <figure class="photo-cell">
+                <img src={item.image.src} alt={item.caption || item.title || 'カフェの写真'} loading="lazy" />
                 {item.caption && <figcaption>{item.caption}</figcaption>}
               </figure>
             ))}
@@ -1280,4 +1268,307 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
   .intro-name { letter-spacing: .04em; }
   .hero-shop { letter-spacing: .32em; }
   nav, .footer-nav { font-weight: 500; }
+
+  /* --- 開発: 44APARTMENT風フルスクリーン写真＋ロゴイントロ＋バッハ風ヘッダー --- */
+  .site-header { background: rgba(253,248,239,.92); }
+  .header-nav { display: flex; gap: .45rem; overflow-x: auto; scrollbar-width: none; padding: .2rem 0; }
+  .header-nav::-webkit-scrollbar { display: none; }
+  .header-nav a {
+    flex: 0 0 auto; padding: .45rem .95rem; border: 1px solid rgba(83,52,24,.35);
+    border-radius: 999px; background: rgba(255,255,255,.75); font-weight: 700; white-space: nowrap;
+  }
+  .header-nav a::after { display: none; }
+  .header-nav a:hover, .header-nav a:focus-visible { background: #e5a83b; color: #2c1c0d; }
+  @media (max-width: 720px) {
+    .site-header { flex-wrap: wrap; gap: .35rem; padding-bottom: .55rem; }
+    .header-nav { display: flex; width: 100%; order: 2; }
+    nav { display: flex; }
+  }
+  .hero { display: block; padding-top: 0; min-height: 100svh; }
+  .hero-photo { height: 100svh; }
+  .hero-slider { height: 100%; min-height: 100svh; }
+  .hero-slide img { object-fit: cover; }
+  @media (max-width: 860px) {
+    .hero { padding-top: 0; }
+    .hero-slider { height: 100svh; aspect-ratio: auto; }
+  }
+  /* メニュー: PCは2列 */
+  @media (min-width: 861px) {
+    .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+  }
+  /* ロゴ全面イントロ: ロゴ表示→光が差す→ぼんやり本編へ */
+  .intro-logo {
+    position: fixed; inset: 0; z-index: 80; overflow: hidden;
+    background: #fdf6e9; display: grid; place-items: center;
+    animation: intro-logo-out 3.2s ease forwards;
+  }
+  .intro-logo-img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: contain; padding: 4vmin;
+    animation: intro-logo-zoom 3.2s ease forwards;
+  }
+  .intro-rays {
+    position: absolute; inset: -40%;
+    background: conic-gradient(from 210deg at 50% 38%, transparent 0deg, rgba(255,214,130,.55) 18deg, transparent 42deg, rgba(255,236,190,.45) 70deg, transparent 105deg, rgba(255,214,130,.5) 140deg, transparent 180deg, rgba(255,236,190,.4) 220deg, transparent 260deg, rgba(255,214,130,.5) 300deg, transparent 340deg);
+    opacity: 0; mix-blend-mode: screen;
+    animation: intro-rays-in 3.2s ease forwards;
+  }
+  .intro-glow {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 42%, rgba(255,244,214,.95), rgba(255,244,214,0) 62%);
+    opacity: 0; animation: intro-glow-in 3.2s ease forwards;
+  }
+  @keyframes intro-logo-zoom {
+    0% { transform: scale(1.04); filter: blur(6px); opacity: 0; }
+    18% { transform: scale(1); filter: blur(0); opacity: 1; }
+    55% { transform: scale(1.02); filter: blur(0); opacity: 1; }
+    82% { transform: scale(1.08); filter: blur(14px) brightness(1.35); opacity: .35; }
+    100% { transform: scale(1.12); filter: blur(22px) brightness(1.5); opacity: 0; }
+  }
+  @keyframes intro-rays-in {
+    0%, 30% { opacity: 0; transform: rotate(-4deg) scale(1); }
+    58% { opacity: 1; }
+    100% { opacity: 0; transform: rotate(5deg) scale(1.15); }
+  }
+  @keyframes intro-glow-in {
+    0%, 38% { opacity: 0; }
+    68% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @keyframes intro-logo-out {
+    0%, 78% { opacity: 1; visibility: visible; }
+    100% { opacity: 0; visibility: hidden; pointer-events: none; }
+  }
+  .intro-logo.is-done { animation: intro-hide .45s ease forwards; pointer-events: none; }
+
+  /* --- 開発: ロゴイントロ漏れ防止／ステンドグラス窓 --- */
+  .site-header, main, footer { animation: content-reveal 3.2s ease both; }
+  @keyframes content-reveal {
+    0%, 62% { opacity: 0; filter: blur(18px) brightness(1.35); }
+    82% { opacity: 1; filter: blur(12px) brightness(1.2); }
+    100% { opacity: 1; filter: blur(0) brightness(1); }
+  }
+  .intro-logo { background: #fff; }
+  .glass-panel.stained {
+    grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px;
+    background: #241a12; border-radius: 999px 999px 1.2rem 1.2rem; overflow: hidden;
+  }
+  .glass-panel.stained span {
+    min-height: 5.2rem; border-radius: 0;
+    clip-path: polygon(4% 8%, 92% 0, 100% 88%, 12% 100%, 0 40%);
+    box-shadow: inset 0 0 24px rgba(255,255,255,.55);
+  }
+  .glass-panel.stained span:nth-child(odd) { clip-path: polygon(0 12%, 84% 0, 100% 70%, 70% 100%, 8% 92%); }
+  .glass-panel.stained .about-image { grid-column: 1 / -1; width: 100%; height: 100%; min-height: 16rem; object-fit: cover; display: block; }
+  .gallery-item.stained-window {
+    border: 10px solid #2b1d12; border-radius: 999px 999px 1rem 1rem;
+    background: #2b1d12; overflow: hidden;
+  }
+  .stained-mosaic {
+    display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr;
+    gap: 4px; aspect-ratio: 3 / 4; background: #241a12;
+  }
+  .stained-mosaic > span { min-height: 0; clip-path: polygon(3% 6%, 94% 0, 100% 90%, 10% 100%, 0 45%); box-shadow: inset 0 0 26px rgba(255,255,255,.5); }
+  .stained-mosaic > span:nth-child(1) { background: linear-gradient(150deg,#e4572e,#f2a03d); }
+  .stained-mosaic > span:nth-child(2) { background: linear-gradient(150deg,#2d9cdb,#56ccf2); }
+  .stained-mosaic > span:nth-child(3) { background: linear-gradient(150deg,#f6cf7d,#e5a83b); }
+  .stained-mosaic > span:nth-child(4) { background: linear-gradient(150deg,#7b5aa6,#c39bd3); }
+  .stained-mosaic > span:nth-child(5) { background: linear-gradient(150deg,#27ae60,#82e0aa); }
+  .stained-mosaic > span:nth-child(6) { background: linear-gradient(150deg,#c0392b,#e67e22); }
+  .stained-mosaic > span:nth-child(8) { background: linear-gradient(150deg,#245f8f,#7fc4e8); }
+  .stained-mosaic > span:nth-child(9) { background: linear-gradient(150deg,#f2c94c,#f2994a); }
+  .stained-mosaic > span:nth-child(10) { background: linear-gradient(150deg,#2f7f86,#a8e0dd); }
+  .stained-mosaic > span:nth-child(11) { background: linear-gradient(150deg,#a63d5e,#e8a2b4); }
+  .stained-mosaic > span:nth-child(12) { background: linear-gradient(150deg,#5d8a5a,#cfe3ae); }
+  .stained-mosaic .pane-photo { grid-row: span 2; overflow: hidden; }
+  .stained-mosaic .pane-photo img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; display: block; }
+  @media (prefers-reduced-motion: reduce) {
+    .site-header, main, footer { animation: none; opacity: 1; filter: none; }
+  }
+
+  /* ロゴ再表示防止: イントロ終了後は完全に消す */
+  .intro-logo { animation: intro-logo-out 3.2s ease forwards; }
+  @keyframes intro-logo-out {
+    0%, 72% { opacity: 1; visibility: visible; }
+    92%, 100% { opacity: 0; visibility: hidden; pointer-events: none; display: none; }
+  }
+
+  /* 光の演出を削除 */
+  .intro-rays, .intro-glow, .intro-veil { display: none !important; }
+  @keyframes content-reveal {
+    0%, 62% { opacity: 0; filter: blur(18px); }
+    82% { opacity: 1; filter: blur(12px); }
+    100% { opacity: 1; filter: blur(0); }
+  }
+  @keyframes intro-logo-zoom {
+    0% { transform: scale(1.04); filter: blur(6px); opacity: 0; }
+    18% { transform: scale(1); filter: blur(0); opacity: 1; }
+    55% { transform: scale(1.02); filter: blur(0); opacity: 1; }
+    82% { transform: scale(1.08); filter: blur(14px); opacity: .35; }
+    100% { transform: scale(1.12); filter: blur(22px); opacity: 0; }
+  }
+
+  /* お店紹介: 画像を貼れる窓枠（高さ確保・全ガラス着色） */
+  .glass-panel.stained { aspect-ratio: 4 / 3; align-content: stretch; }
+  .glass-panel.stained span:nth-child(9) { background: linear-gradient(150deg,#e4572e,#f2a03d); }
+  .glass-panel.stained span:nth-child(10) { background: linear-gradient(150deg,#2d9cdb,#56ccf2); }
+  .glass-panel.stained span:nth-child(11) { background: linear-gradient(150deg,#f6cf7d,#e5a83b); }
+  .glass-panel.stained span:nth-child(12) { background: linear-gradient(150deg,#27ae60,#82e0aa); }
+  .glass-panel.stained .about-image { aspect-ratio: 4 / 3; min-height: 0; }
+  /* ギャラリー: ステンドグラス窓の大きな4部分に写真 */
+  .stained-gallery {
+    position: relative; width: min(560px, 100%); margin: 0 auto;
+    aspect-ratio: 3 / 4; overflow: hidden; border-radius: 999px 999px 1rem 1rem;
+    box-shadow: 0 30px 70px rgba(83,52,24,.22);
+  }
+  .stained-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .stained-pane { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .stained-pane.pane-1 { clip-path: polygon(18% 18%, 30% 7%, 48% 4%, 63% 9%, 70% 16%, 58% 25%, 38% 34%, 20% 40%, 13% 31%); }
+  .stained-pane.pane-2 { clip-path: polygon(13% 39%, 27% 44%, 41% 58%, 28% 76%, 13% 74%); }
+  .stained-pane.pane-3 { clip-path: polygon(58% 34%, 67% 66%, 37% 54%); }
+  .stained-pane.pane-4 { clip-path: polygon(36% 83%, 87% 79%, 87% 94%, 42% 94%); }
+  .gallery-note { text-align: center; color: var(--muted); font-size: .9rem; }
+
+  /* ギャラリー窓: 余白を除いた窓枠に写真を正確にはめる */
+  .stained-gallery { aspect-ratio: 663 / 988; border-radius: 0; box-shadow: none; background: transparent; }
+  .stained-bg { object-fit: fill; }
+  .stained-pane.pane-1 { clip-path: polygon(10% 22%, 22% 8%, 42% 3.5%, 60% 7%, 69% 15%, 57% 24%, 36% 33%, 14% 39%, 6% 31%); }
+  .stained-pane.pane-2 { clip-path: polygon(5% 40%, 20% 44%, 38% 58%, 25% 75%, 5% 73%); }
+  .stained-pane.pane-3 { clip-path: polygon(57% 35%, 66% 66%, 36% 54%); }
+  .stained-pane.pane-4 { clip-path: polygon(32% 84%, 95% 80%, 95% 96%, 38% 96%); }
+
+  .stained-gallery { aspect-ratio: 663 / 988; }
+  .stained-gallery svg { display: block; width: 100%; height: 100%; }
+
+  /* ギャラリー: 透過ステンドグラスを写真の上にかぶせる */
+  .stained-gallery { position: relative; aspect-ratio: 663 / 988; overflow: hidden; background: #fdf8ef; }
+  .under-photo { position: absolute; object-fit: cover; }
+  .under-1 { left: 0; top: 0; width: 78%; height: 42%; }
+  .under-2 { left: 0; top: 36%; width: 46%; height: 42%; }
+  .under-3 { left: 32%; top: 30%; width: 42%; height: 42%; }
+  .under-4 { left: 26%; top: 76%; width: 74%; height: 24%; }
+  .stained-overlay { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
+
+  /* ギャラリー: くりぬき3か所透過ステンドグラス */
+  .stained-gallery { aspect-ratio: 1438 / 1525; width: min(620px, 100%); }
+  .under-1 { left: 4%; top: 8%; width: 54%; height: 42%; }
+  .under-2 { left: 48%; top: 36%; width: 52%; height: 38%; }
+  .under-3 { left: 0; top: 60%; width: 68%; height: 40%; }
+
+  /* ギャラリー写真位置: ピンク枠どおり */
+  .under-1 { left: 12.5%; top: 18.4%; width: 37.9%; height: 28.7%; }
+  .under-2 { left: 52.6%; top: 38.6%; width: 42.6%; height: 34.7%; }
+  .under-3 { left: 2.7%; top: 72.3%; width: 40.4%; height: 24.7%; }
+
+  /* ギャラリー: パステル透過ステンドグラス＋実写真3枚、アーチ型に切り取り */
+  .stained-gallery { aspect-ratio: 1440 / 1536; width: min(620px, 100%); background: transparent;
+    border-radius: 50% 50% 0 0 / 47% 47% 0 0; }
+  .under-1 { left: 14.1%; top: 12.4%; width: 39%; height: 33.6%; }
+  .under-2 { left: 52.2%; top: 40.6%; width: 42.3%; height: 31.7%; }
+  .under-3 { left: 9.2%; top: 71.9%; width: 41.4%; height: 25.1%; }
+
+  .under-1 { clip-path: polygon(0 28%, 72% 0, 100% 0, 100% 100%, 0 100%); }
+
+  /* About: ステンドグラス窓 / ギャラリー: 写真グリッド PC5列・スマホ3列 */
+  .about-stained { width: min(520px, 100%); margin: 0 auto; }
+  .photo-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: .6rem; }
+  .photo-cell { margin: 0; }
+  .photo-cell img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .6rem; display: block; }
+  .photo-cell figcaption { font-size: .8rem; color: var(--muted); margin-top: .3rem; text-align: center; }
+  @media (max-width: 720px) { .photo-grid { grid-template-columns: repeat(3, 1fr); gap: .4rem; } }
+
+  /* ヘッダー: ボタンっぽくなく、ホバーで色変化 */
+  .header-nav a { background: transparent !important; border: none !important; box-shadow: none !important;
+    border-radius: 0 !important; padding: .4rem .7rem; color: inherit; transition: color .2s; }
+  .header-nav a:hover { color: #d98a2b; background: transparent !important; }
+  .header-nav a.is-active { background: transparent !important; color: #d98a2b; }
+  .nav-icon { width: 24px; height: 24px; display: block; }
+
+  /* ヘッダーロゴ＋スマホで横スクロールなしに収める */
+  .brand-logo { height: 44px; width: auto; display: block; }
+  .header-nav { gap: .1rem; }
+  .header-nav a { padding: .4rem .45rem; white-space: nowrap; }
+  @media (max-width: 720px) {
+    .brand-logo { height: 36px; }
+    .header-nav { overflow-x: visible; gap: 0; }
+    .header-nav a { padding: .35rem .32rem; font-size: .82rem; }
+    .nav-icon { width: 21px; height: 21px; }
+    .site-header { padding-left: .6rem; padding-right: .6rem; gap: .3rem; }
+  }
+
+  /* スマホ: トップ画像はPCの縦横比(16:9)で横いっぱい、縦幅自動 */
+  @media (max-width: 720px) {
+    .hero { min-height: 0; }
+    .hero-photo { height: auto; }
+    .hero-slider { height: auto; min-height: 0; aspect-ratio: 16 / 9; width: 100%; }
+    .header-nav a { padding: .35rem .26rem; font-size: .78rem; }
+    .brand-logo { height: 32px; }
+  }
+
+  /* スマホ: トップ画像は全体が見えるよう横幅いっぱいで縦幅自動 */
+  @media (max-width: 720px) {
+    .hero-slider { aspect-ratio: auto; height: auto; }
+    .hero-track { height: auto; align-items: flex-start; }
+    .hero-slide { height: auto; }
+    .hero-slide img { width: 100%; height: auto; max-height: none; object-fit: contain; display: block; }
+  }
+
+  /* トップ写真は大きく、写真下部に店名と概要 */
+  .hero { min-height: 100svh; }
+  .hero-photo { height: 100svh; }
+  .hero-slider { height: 100%; min-height: 100svh; aspect-ratio: auto; }
+  .hero-track, .hero-slide { height: 100%; }
+  .hero-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-caption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+    padding: 3.2rem 1.2rem 1.4rem; color: #fff; pointer-events: none;
+    background: linear-gradient(transparent, rgba(40,26,14,.72)); }
+  .hero-caption h1 { margin: 0; font-size: clamp(1.8rem, 6vw, 3rem); letter-spacing: .04em; }
+  .hero-caption p { margin: .35rem 0 0; font-size: clamp(.95rem, 3.6vw, 1.15rem); }
+  .hero-dots { bottom: 6.2rem; }
+  @media (max-width: 720px) {
+    .hero, .hero-photo, .hero-slider { height: 100svh; min-height: 100svh; }
+    .hero-slide img { height: 100%; object-fit: cover; }
+  }
+
+  /* 店名と概要は写真上部、1秒表示アニメーション */
+  .hero-caption { top: 0; bottom: auto; padding: 5.2rem 1.2rem 3rem;
+    background: linear-gradient(rgba(40,26,14,.72), transparent);
+    animation: hero-caption-in 1s ease .2s both; }
+  @keyframes hero-caption-in { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+  .hero-dots { bottom: 1rem; }
+  @media (prefers-reduced-motion: reduce) { .hero-caption { animation: none; } }
+
+  /* ヘッダー1行化＋キャプション被り解消、アニメはイントロ後に再生 */
+  .site-header { flex-wrap: nowrap; }
+  .hero-caption { padding-top: 6.4rem; animation-delay: 3.3s; }
+  @media (max-width: 720px) {
+    .site-header { flex-wrap: nowrap; align-items: center; }
+    .brand-logo { height: 28px; }
+    .header-nav a { padding: .3rem .22rem; font-size: .74rem; }
+    .nav-icon { width: 19px; height: 19px; }
+    .hero-caption { padding-top: 4.6rem; }
+  }
+
+  @media (max-width: 720px) { .nav-icon { width: 27px; height: 27px; } }
+
+  @media (max-width: 720px) { .nav-icon { width: 46px; height: 46px; } }
+
+  @media (max-width: 720px) {
+    .site-header { padding-left: .35rem; padding-right: .35rem; gap: .1rem; }
+    .brand-logo { height: 24px; }
+    .header-nav { gap: 0; }
+    .header-nav a { padding: .25rem .16rem; font-size: .68rem; }
+  }
+
+  .header-nav .nav-icon-link { margin-left: auto; }
+  @media (max-width: 720px) {
+    .nav-icon { width: 38px; height: 38px; }
+    .header-nav { flex: 1; }
+    .hero-caption { padding-top: 5.6rem; }
+  }
+
+  /* Instagramポップアップは画面中央 */
+  .instagram-modal { display: flex; align-items: center; justify-content: center; height: 100dvh; }
+  .instagram-modal[hidden] { display: none; }
+  .instagram-modal-body { max-height: 94dvh; overflow-y: auto; margin: 0 auto; }
 </style>
