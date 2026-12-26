@@ -72,8 +72,8 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
         <a href="#about">お店について</a>
         {gallery.length > 0 && <a href="#gallery">ギャラリー</a>}
         <a href="#menu">メニュー</a>
-        {instagramPosts.length > 0 && <a href="#instagram">Instagram</a>}
-        <a href="#access">アクセス</a>
+        {instagramPosts.length > 0 && <a href="#instagram" aria-label="Instagram"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".5" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="url(#igGrad)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="url(#igGrad)" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.5" fill="#d62976"/></svg></a>}
+        <a href="#access" aria-label="アクセス（Googleマップ）"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5S5 15.6 5 9.8A7 7 0 0 1 19 9.8C19 15.6 12 21.5 12 21.5Z" fill="#ea4335"/><path d="M12 21.5S5 15.6 5 9.8a7 7 0 0 1 3.2-5.9L12 12Z" fill="#fbbc04" opacity=".85"/><circle cx="12" cy="9.8" r="2.8" fill="#fff"/><circle cx="12" cy="9.8" r="1.6" fill="#4285f4"/></svg></a>
       </nav>
     </header>
 
@@ -1472,4 +1472,11 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
   .photo-cell img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .6rem; display: block; }
   .photo-cell figcaption { font-size: .8rem; color: var(--muted); margin-top: .3rem; text-align: center; }
   @media (max-width: 720px) { .photo-grid { grid-template-columns: repeat(3, 1fr); gap: .4rem; } }
+
+  /* ヘッダー: ボタンっぽくなく、ホバーで色変化 */
+  .header-nav a { background: transparent !important; border: none !important; box-shadow: none !important;
+    border-radius: 0 !important; padding: .4rem .7rem; color: inherit; transition: color .2s; }
+  .header-nav a:hover { color: #d98a2b; background: transparent !important; }
+  .header-nav a.is-active { background: transparent !important; color: #d98a2b; }
+  .nav-icon { width: 24px; height: 24px; display: block; }
 </style>
