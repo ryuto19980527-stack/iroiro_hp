@@ -51,20 +51,10 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
     <meta property="og:type" content="website" />
   </head>
   <body>
-    <div class="intro" aria-hidden="true" title="タップでスキップ">
-      <div class="intro-door intro-door-left">
-        <div class="intro-glass"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="intro-medallion"></div>
-        <div class="intro-handle"></div>
-      </div>
-      <div class="intro-door intro-door-right">
-        <div class="intro-glass"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="intro-medallion"></div>
-        <div class="intro-handle"></div>
-      </div>
-      <div class="intro-light"></div>
-      <div class="intro-center-glow"></div>
-      <p class="intro-name">{shopName}</p>
+    <div class="intro intro-logo" aria-hidden="true" title="タップでスキップ">
+      <img class="intro-logo-img" src={heroSlides[0]?.src} alt="" />
+      <div class="intro-rays"></div>
+      <div class="intro-glow"></div>
     </div>
     <div class="intro-veil" aria-hidden="true"></div>
     <script is:inline>document.documentElement.classList.add('intro-lock');window.setTimeout(function(){document.documentElement.classList.remove('intro-lock')},3300);</script>
@@ -75,7 +65,7 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
         <span class="brand-mark" aria-hidden="true"></span>
         <span>{shopName}</span>
       </a>
-      <nav>
+      <nav class="header-nav" aria-label="サイト内メニュー">
         <a href="#about">お店について</a>
         {gallery.length > 0 && <a href="#gallery">ギャラリー</a>}
         <a href="#menu">メニュー</a>
@@ -105,17 +95,6 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
               </div>
             )}
           </div>
-        </div>
-        <div class="hero-copy">
-          <p class="eyebrow">MINAMISHIMABARA, NAGASAKI</p>
-          <p class="hero-shop">{shopName}</p>
-          <h1>{settings.catchcopy}</h1>
-          <p class="hero-meta">{settings.hours}　／　{settings.closedDays}</p>
-          <div class="hero-actions">
-            <a class="button primary" href="#menu">メニューを見る</a>
-            <a class="button ghost" href="#access">アクセス</a>
-          </div>
-          <p class="draft-note">※写真・店名・メニューはたたき台です</p>
         </div>
       </section>
 
@@ -1280,4 +1259,76 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
   .intro-name { letter-spacing: .04em; }
   .hero-shop { letter-spacing: .32em; }
   nav, .footer-nav { font-weight: 500; }
+
+  /* --- 開発: 44APARTMENT風フルスクリーン写真＋ロゴイントロ＋バッハ風ヘッダー --- */
+  .site-header { background: rgba(253,248,239,.92); }
+  .header-nav { display: flex; gap: .45rem; overflow-x: auto; scrollbar-width: none; padding: .2rem 0; }
+  .header-nav::-webkit-scrollbar { display: none; }
+  .header-nav a {
+    flex: 0 0 auto; padding: .45rem .95rem; border: 1px solid rgba(83,52,24,.35);
+    border-radius: 999px; background: rgba(255,255,255,.75); font-weight: 700; white-space: nowrap;
+  }
+  .header-nav a::after { display: none; }
+  .header-nav a:hover, .header-nav a:focus-visible { background: #e5a83b; color: #2c1c0d; }
+  @media (max-width: 720px) {
+    .site-header { flex-wrap: wrap; gap: .35rem; padding-bottom: .55rem; }
+    .header-nav { display: flex; width: 100%; order: 2; }
+    nav { display: flex; }
+  }
+  .hero { display: block; padding-top: 0; min-height: 100svh; }
+  .hero-photo { height: 100svh; }
+  .hero-slider { height: 100%; min-height: 100svh; }
+  .hero-slide img { object-fit: cover; }
+  @media (max-width: 860px) {
+    .hero { padding-top: 0; }
+    .hero-slider { height: 100svh; aspect-ratio: auto; }
+  }
+  /* メニュー: PCは2列 */
+  @media (min-width: 861px) {
+    .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+  }
+  /* ロゴ全面イントロ: ロゴ表示→光が差す→ぼんやり本編へ */
+  .intro-logo {
+    position: fixed; inset: 0; z-index: 80; overflow: hidden;
+    background: #fdf6e9; display: grid; place-items: center;
+    animation: intro-logo-out 3.2s ease forwards;
+  }
+  .intro-logo-img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: contain; padding: 4vmin;
+    animation: intro-logo-zoom 3.2s ease forwards;
+  }
+  .intro-rays {
+    position: absolute; inset: -40%;
+    background: conic-gradient(from 210deg at 50% 38%, transparent 0deg, rgba(255,214,130,.55) 18deg, transparent 42deg, rgba(255,236,190,.45) 70deg, transparent 105deg, rgba(255,214,130,.5) 140deg, transparent 180deg, rgba(255,236,190,.4) 220deg, transparent 260deg, rgba(255,214,130,.5) 300deg, transparent 340deg);
+    opacity: 0; mix-blend-mode: screen;
+    animation: intro-rays-in 3.2s ease forwards;
+  }
+  .intro-glow {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 42%, rgba(255,244,214,.95), rgba(255,244,214,0) 62%);
+    opacity: 0; animation: intro-glow-in 3.2s ease forwards;
+  }
+  @keyframes intro-logo-zoom {
+    0% { transform: scale(1.04); filter: blur(6px); opacity: 0; }
+    18% { transform: scale(1); filter: blur(0); opacity: 1; }
+    55% { transform: scale(1.02); filter: blur(0); opacity: 1; }
+    82% { transform: scale(1.08); filter: blur(14px) brightness(1.35); opacity: .35; }
+    100% { transform: scale(1.12); filter: blur(22px) brightness(1.5); opacity: 0; }
+  }
+  @keyframes intro-rays-in {
+    0%, 30% { opacity: 0; transform: rotate(-4deg) scale(1); }
+    58% { opacity: 1; }
+    100% { opacity: 0; transform: rotate(5deg) scale(1.15); }
+  }
+  @keyframes intro-glow-in {
+    0%, 38% { opacity: 0; }
+    68% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @keyframes intro-logo-out {
+    0%, 78% { opacity: 1; visibility: visible; }
+    100% { opacity: 0; visibility: hidden; pointer-events: none; }
+  }
+  .intro-logo.is-done { animation: intro-hide .45s ease forwards; pointer-events: none; }
 </style>
