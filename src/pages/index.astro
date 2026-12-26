@@ -68,6 +68,7 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
         <img class="brand-logo" src={logoDataUri} alt={shopName} />
       </a>
       <nav class="header-nav" aria-label="サイト内メニュー">
+        <a href="#news">お知らせ</a>
         <a href="#about">お店について</a>
         {gallery.length > 0 && <a href="#gallery">ギャラリー</a>}
         <a href="#menu">メニュー</a>
@@ -112,7 +113,7 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
         <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
 
-      <section class="section news" data-watermark="NEWS" aria-labelledby="news-title">
+      <section class="section news" id="news" data-watermark="NEWS" aria-labelledby="news-title">
         <div class="section-head">
           <p class="eyebrow dark">NEWS</p>
           <h2 id="news-title">お知らせ</h2>
@@ -1489,5 +1490,14 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
     .header-nav a { padding: .35rem .32rem; font-size: .82rem; }
     .nav-icon { width: 21px; height: 21px; }
     .site-header { padding-left: .6rem; padding-right: .6rem; gap: .3rem; }
+  }
+
+  /* スマホ: トップ画像はPCの縦横比(16:9)で横いっぱい、縦幅自動 */
+  @media (max-width: 720px) {
+    .hero { min-height: 0; }
+    .hero-photo { height: auto; }
+    .hero-slider { height: auto; min-height: 0; aspect-ratio: 16 / 9; width: 100%; }
+    .header-nav a { padding: .35rem .26rem; font-size: .78rem; }
+    .brand-logo { height: 32px; }
   }
 </style>
