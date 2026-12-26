@@ -56,8 +56,6 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
   <body>
     <div class="intro intro-logo" aria-hidden="true" title="タップでスキップ">
       <img class="intro-logo-img" src={logoDataUri} alt="" />
-      <div class="intro-rays"></div>
-      <div class="intro-glow"></div>
     </div>
     <div class="intro-veil" aria-hidden="true"></div>
     <script is:inline>document.documentElement.classList.add('intro-lock');window.setTimeout(function(){document.documentElement.classList.remove('intro-lock')},3300);</script>
@@ -1390,5 +1388,20 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
   @keyframes intro-logo-out {
     0%, 72% { opacity: 1; visibility: visible; }
     92%, 100% { opacity: 0; visibility: hidden; pointer-events: none; display: none; }
+  }
+
+  /* 光の演出を削除 */
+  .intro-rays, .intro-glow, .intro-veil { display: none !important; }
+  @keyframes content-reveal {
+    0%, 62% { opacity: 0; filter: blur(18px); }
+    82% { opacity: 1; filter: blur(12px); }
+    100% { opacity: 1; filter: blur(0); }
+  }
+  @keyframes intro-logo-zoom {
+    0% { transform: scale(1.04); filter: blur(6px); opacity: 0; }
+    18% { transform: scale(1); filter: blur(0); opacity: 1; }
+    55% { transform: scale(1.02); filter: blur(0); opacity: 1; }
+    82% { transform: scale(1.08); filter: blur(14px); opacity: .35; }
+    100% { transform: scale(1.12); filter: blur(22px); opacity: 0; }
   }
 </style>
