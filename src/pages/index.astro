@@ -1384,4 +1384,11 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
   @media (prefers-reduced-motion: reduce) {
     .site-header, main, footer { animation: none; opacity: 1; filter: none; }
   }
+
+  /* ロゴ再表示防止: イントロ終了後は完全に消す */
+  .intro-logo { animation: intro-logo-out 3.2s ease forwards; }
+  @keyframes intro-logo-out {
+    0%, 72% { opacity: 1; visibility: visible; }
+    92%, 100% { opacity: 0; visibility: hidden; pointer-events: none; display: none; }
+  }
 </style>

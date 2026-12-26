@@ -5,10 +5,6 @@
   "heroAlt": "ステンドグラスカフェの仮イメージイラスト",
   "heroImages": [
     {
-      "image": "/src/assets/uploads/1000001907.jpg",
-      "alt": "ステンドグラスカフェの仮イメージイラスト"
-    },
-    {
       "image": "/src/assets/uploads/hero.svg",
       "alt": "ステンドグラスの仮イメージ（スライド動作確認用の仮写真）"
     },
