@@ -38,6 +38,8 @@ const gallery = Object.values(galleryModules)
   .filter((item: any) => item.image)
   .sort((a: any, b: any) => (a.order ?? 99) - (b.order ?? 99));
 const logoImage = resolveUpload('/src/assets/uploads/logo-intro.png');
+const stainedWindow = resolveUpload('/src/assets/uploads/stained-window.png');
+const galleryPanes = [0,1,2,3].map(i => gallery[i]?.image?.src ?? heroSlides[i % heroSlides.length]?.src);
 const aboutImage = resolveUpload((settings as any).aboutImage);
 const shopName = settings.shopName?.trim() || 'ステンドグラスカフェ';
 const title = `${shopName}｜南島原のステンドグラスカフェ`;
@@ -147,18 +149,13 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
             <h2 id="gallery-title">ギャラリー</h2>
             <p>外観やステンドグラス、店内の様子をご紹介します。</p>
           </div>
-          <div class="gallery-grid">
-            {gallery.map((item: any) => (
-              <figure class="gallery-item stained-window" data-lightbox>
-                <div class="stained-mosaic" aria-hidden="true">
-                  <span></span><span></span><span></span><span></span><span></span><span></span>
-                  <span class="pane-photo"><img src={item.image.src} alt={item.caption || 'カフェの写真'} loading="lazy" /></span>
-                  <span></span><span></span><span></span><span></span><span></span>
-                </div>
-                {item.caption && <figcaption>{item.caption}</figcaption>}
-              </figure>
+          <div class="stained-gallery">
+            <img class="stained-bg" src={stainedWindow?.src} alt="ステンドグラスの窓" loading="lazy" />
+            {galleryPanes.map((src: string, i: number) => src && (
+              <img class:list={['stained-pane', `pane-${i + 1}`]} src={src} alt={gallery[i]?.caption || 'カフェの写真'} loading="lazy" />
             ))}
           </div>
+          <p class="gallery-note">写真は管理画面の「ギャラリー」で登録した順に、窓の大きな4つの部分へ入ります。</p>
         </section>
       )}
 
@@ -1404,4 +1401,25 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
     82% { transform: scale(1.08); filter: blur(14px); opacity: .35; }
     100% { transform: scale(1.12); filter: blur(22px); opacity: 0; }
   }
+
+  /* お店紹介: 画像を貼れる窓枠（高さ確保・全ガラス着色） */
+  .glass-panel.stained { aspect-ratio: 4 / 3; align-content: stretch; }
+  .glass-panel.stained span:nth-child(9) { background: linear-gradient(150deg,#e4572e,#f2a03d); }
+  .glass-panel.stained span:nth-child(10) { background: linear-gradient(150deg,#2d9cdb,#56ccf2); }
+  .glass-panel.stained span:nth-child(11) { background: linear-gradient(150deg,#f6cf7d,#e5a83b); }
+  .glass-panel.stained span:nth-child(12) { background: linear-gradient(150deg,#27ae60,#82e0aa); }
+  .glass-panel.stained .about-image { aspect-ratio: 4 / 3; min-height: 0; }
+  /* ギャラリー: ステンドグラス窓の大きな4部分に写真 */
+  .stained-gallery {
+    position: relative; width: min(560px, 100%); margin: 0 auto;
+    aspect-ratio: 3 / 4; overflow: hidden; border-radius: 999px 999px 1rem 1rem;
+    box-shadow: 0 30px 70px rgba(83,52,24,.22);
+  }
+  .stained-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .stained-pane { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .stained-pane.pane-1 { clip-path: polygon(18% 18%, 30% 7%, 48% 4%, 63% 9%, 70% 16%, 58% 25%, 38% 34%, 20% 40%, 13% 31%); }
+  .stained-pane.pane-2 { clip-path: polygon(13% 39%, 27% 44%, 41% 58%, 28% 76%, 13% 74%); }
+  .stained-pane.pane-3 { clip-path: polygon(58% 34%, 67% 66%, 37% 54%); }
+  .stained-pane.pane-4 { clip-path: polygon(36% 83%, 87% 79%, 87% 94%, 42% 94%); }
+  .gallery-note { text-align: center; color: var(--muted); font-size: .9rem; }
 </style>
