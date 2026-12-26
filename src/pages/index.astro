@@ -64,9 +64,8 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
     <div class="scroll-progress" aria-hidden="true"></div>
     <div class="cursor-glow" aria-hidden="true"></div>
     <header class="site-header">
-      <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>{shopName}</span>
+      <a class="brand" href="#top" aria-label={shopName}>
+        <img class="brand-logo" src={logoDataUri} alt={shopName} />
       </a>
       <nav class="header-nav" aria-label="サイト内メニュー">
         <a href="#about">お店について</a>
@@ -1479,4 +1478,16 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
   .header-nav a:hover { color: #d98a2b; background: transparent !important; }
   .header-nav a.is-active { background: transparent !important; color: #d98a2b; }
   .nav-icon { width: 24px; height: 24px; display: block; }
+
+  /* ヘッダーロゴ＋スマホで横スクロールなしに収める */
+  .brand-logo { height: 44px; width: auto; display: block; }
+  .header-nav { gap: .1rem; }
+  .header-nav a { padding: .4rem .45rem; white-space: nowrap; }
+  @media (max-width: 720px) {
+    .brand-logo { height: 36px; }
+    .header-nav { overflow-x: visible; gap: 0; }
+    .header-nav a { padding: .35rem .32rem; font-size: .82rem; }
+    .nav-icon { width: 21px; height: 21px; }
+    .site-header { padding-left: .6rem; padding-right: .6rem; gap: .3rem; }
+  }
 </style>
