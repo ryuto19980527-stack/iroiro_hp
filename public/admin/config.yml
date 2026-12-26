@@ -34,6 +34,7 @@ collections:
                 widget: image
               - { label: 写真の説明, name: alt, widget: string, required: false, hint: 例：ステンドグラスから光が差し込む店内 }
           - { label: お店紹介の見出し, name: aboutTitle, widget: string }
+          - { label: お店紹介の写真（任意・未設定ならステンドグラスのイラスト）, name: aboutImage, widget: image, required: false }
           - { label: お店紹介の文章, name: aboutBody, widget: text }
           - { label: 営業時間, name: hours, widget: string, hint: 例：10:00〜17:00 }
           - { label: 定休日, name: closedDays, widget: string, hint: 例：火曜日・水曜日 }

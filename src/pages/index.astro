@@ -1,5 +1,6 @@
 ---
 import settings from '../content/settings.json';
+import { logoDataUri } from '../content/logo-data';
 import instagramData from '../content/instagram/posts.json';
 const instagramPosts = (instagramData.posts ?? [])
   .map((post: any) => (typeof post === 'string' ? { url: post } : post))
@@ -36,6 +37,8 @@ const gallery = Object.values(galleryModules)
   .map((item: any) => ({ ...item, image: resolveUpload(item.image) }))
   .filter((item: any) => item.image)
   .sort((a: any, b: any) => (a.order ?? 99) - (b.order ?? 99));
+const logoImage = resolveUpload('/src/assets/uploads/logo-intro.png');
+const aboutImage = resolveUpload((settings as any).aboutImage);
 const shopName = settings.shopName?.trim() || 'ステンドグラスカフェ';
 const title = `${shopName}｜南島原のステンドグラスカフェ`;
 ---
@@ -52,7 +55,7 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
   </head>
   <body>
     <div class="intro intro-logo" aria-hidden="true" title="タップでスキップ">
-      <img class="intro-logo-img" src={heroSlides[0]?.src} alt="" />
+      <img class="intro-logo-img" src={logoDataUri} alt="" />
       <div class="intro-rays"></div>
       <div class="intro-glow"></div>
     </div>
@@ -131,9 +134,10 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
             <h2 id="about-title">{settings.aboutTitle}</h2>
             {(settings.aboutBody ?? '').split('\n\n').filter(Boolean).map((paragraph) => <p>{paragraph}</p>)}
           </div>
-          <div class="glass-panel" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span>
+          <div class="glass-panel stained" aria-hidden="true">
+            {aboutImage ? <img class="about-image" src={aboutImage.src} alt="" /> : (
+              <><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></>
+            )}
           </div>
         </div>
       </section>
@@ -147,8 +151,12 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
           </div>
           <div class="gallery-grid">
             {gallery.map((item: any) => (
-              <figure class="gallery-item" data-lightbox>
-                <img src={item.image.src} alt={item.caption || 'カフェの写真'} loading="lazy" />
+              <figure class="gallery-item stained-window" data-lightbox>
+                <div class="stained-mosaic" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                  <span class="pane-photo"><img src={item.image.src} alt={item.caption || 'カフェの写真'} loading="lazy" /></span>
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
                 {item.caption && <figcaption>{item.caption}</figcaption>}
               </figure>
             ))}
@@ -1331,4 +1339,49 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
     100% { opacity: 0; visibility: hidden; pointer-events: none; }
   }
   .intro-logo.is-done { animation: intro-hide .45s ease forwards; pointer-events: none; }
+
+  /* --- 開発: ロゴイントロ漏れ防止／ステンドグラス窓 --- */
+  .site-header, main, footer { animation: content-reveal 3.2s ease both; }
+  @keyframes content-reveal {
+    0%, 62% { opacity: 0; filter: blur(18px) brightness(1.35); }
+    82% { opacity: 1; filter: blur(12px) brightness(1.2); }
+    100% { opacity: 1; filter: blur(0) brightness(1); }
+  }
+  .intro-logo { background: #fff; }
+  .glass-panel.stained {
+    grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px;
+    background: #241a12; border-radius: 999px 999px 1.2rem 1.2rem; overflow: hidden;
+  }
+  .glass-panel.stained span {
+    min-height: 5.2rem; border-radius: 0;
+    clip-path: polygon(4% 8%, 92% 0, 100% 88%, 12% 100%, 0 40%);
+    box-shadow: inset 0 0 24px rgba(255,255,255,.55);
+  }
+  .glass-panel.stained span:nth-child(odd) { clip-path: polygon(0 12%, 84% 0, 100% 70%, 70% 100%, 8% 92%); }
+  .glass-panel.stained .about-image { grid-column: 1 / -1; width: 100%; height: 100%; min-height: 16rem; object-fit: cover; display: block; }
+  .gallery-item.stained-window {
+    border: 10px solid #2b1d12; border-radius: 999px 999px 1rem 1rem;
+    background: #2b1d12; overflow: hidden;
+  }
+  .stained-mosaic {
+    display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr;
+    gap: 4px; aspect-ratio: 3 / 4; background: #241a12;
+  }
+  .stained-mosaic > span { min-height: 0; clip-path: polygon(3% 6%, 94% 0, 100% 90%, 10% 100%, 0 45%); box-shadow: inset 0 0 26px rgba(255,255,255,.5); }
+  .stained-mosaic > span:nth-child(1) { background: linear-gradient(150deg,#e4572e,#f2a03d); }
+  .stained-mosaic > span:nth-child(2) { background: linear-gradient(150deg,#2d9cdb,#56ccf2); }
+  .stained-mosaic > span:nth-child(3) { background: linear-gradient(150deg,#f6cf7d,#e5a83b); }
+  .stained-mosaic > span:nth-child(4) { background: linear-gradient(150deg,#7b5aa6,#c39bd3); }
+  .stained-mosaic > span:nth-child(5) { background: linear-gradient(150deg,#27ae60,#82e0aa); }
+  .stained-mosaic > span:nth-child(6) { background: linear-gradient(150deg,#c0392b,#e67e22); }
+  .stained-mosaic > span:nth-child(8) { background: linear-gradient(150deg,#245f8f,#7fc4e8); }
+  .stained-mosaic > span:nth-child(9) { background: linear-gradient(150deg,#f2c94c,#f2994a); }
+  .stained-mosaic > span:nth-child(10) { background: linear-gradient(150deg,#2f7f86,#a8e0dd); }
+  .stained-mosaic > span:nth-child(11) { background: linear-gradient(150deg,#a63d5e,#e8a2b4); }
+  .stained-mosaic > span:nth-child(12) { background: linear-gradient(150deg,#5d8a5a,#cfe3ae); }
+  .stained-mosaic .pane-photo { grid-row: span 2; overflow: hidden; }
+  .stained-mosaic .pane-photo img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; display: block; }
+  @media (prefers-reduced-motion: reduce) {
+    .site-header, main, footer { animation: none; opacity: 1; filter: none; }
+  }
 </style>
