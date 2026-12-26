@@ -1500,4 +1500,12 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
     .header-nav a { padding: .35rem .26rem; font-size: .78rem; }
     .brand-logo { height: 32px; }
   }
+
+  /* スマホ: トップ画像は全体が見えるよう横幅いっぱいで縦幅自動 */
+  @media (max-width: 720px) {
+    .hero-slider { aspect-ratio: auto; height: auto; }
+    .hero-track { height: auto; align-items: flex-start; }
+    .hero-slide { height: auto; }
+    .hero-slide img { width: 100%; height: auto; max-height: none; object-fit: contain; display: block; }
+  }
 </style>
