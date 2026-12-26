@@ -39,7 +39,7 @@ const gallery = Object.values(galleryModules)
   .sort((a: any, b: any) => (a.order ?? 99) - (b.order ?? 99));
 const logoImage = resolveUpload('/src/assets/uploads/logo-intro.png');
 const stainedWindow = resolveUpload('/src/assets/uploads/stained-overlay.png');
-const galleryPanes = [0,1,2,3].map(i => gallery[i]?.image?.src ?? heroSlides[i % heroSlides.length]?.src);
+const galleryPanes = [0,1,2].map(i => gallery[i]?.image?.src ?? heroSlides[i % heroSlides.length]?.src);
 const aboutImage = resolveUpload((settings as any).aboutImage);
 const shopName = settings.shopName?.trim() || 'ステンドグラスカフェ';
 const title = `${shopName}｜南島原のステンドグラスカフェ`;
@@ -1442,4 +1442,10 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
   .under-3 { left: 32%; top: 30%; width: 42%; height: 42%; }
   .under-4 { left: 26%; top: 76%; width: 74%; height: 24%; }
   .stained-overlay { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
+
+  /* ギャラリー: くりぬき3か所透過ステンドグラス */
+  .stained-gallery { aspect-ratio: 1438 / 1525; width: min(620px, 100%); }
+  .under-1 { left: 4%; top: 8%; width: 54%; height: 42%; }
+  .under-2 { left: 48%; top: 36%; width: 52%; height: 38%; }
+  .under-3 { left: 0; top: 60%; width: 68%; height: 40%; }
 </style>
