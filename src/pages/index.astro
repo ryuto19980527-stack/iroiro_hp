@@ -38,7 +38,7 @@ const gallery = Object.values(galleryModules)
   .filter((item: any) => item.image)
   .sort((a: any, b: any) => (a.order ?? 99) - (b.order ?? 99));
 const logoImage = resolveUpload('/src/assets/uploads/logo-intro.png');
-const stainedWindow = resolveUpload('/src/assets/uploads/stained-window.png');
+const stainedWindow = resolveUpload('/src/assets/uploads/stained-overlay.png');
 const galleryPanes = [0,1,2,3].map(i => gallery[i]?.image?.src ?? heroSlides[i % heroSlides.length]?.src);
 const aboutImage = resolveUpload((settings as any).aboutImage);
 const shopName = settings.shopName?.trim() || 'ステンドグラスカフェ';
@@ -150,39 +150,10 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
             <p>外観やステンドグラス、店内の様子をご紹介します。</p>
           </div>
           <div class="stained-gallery">
-            <svg viewBox="0 0 663 988" role="img" aria-label="ステンドグラスの窓" preserveAspectRatio="xMidYMid meet">
-              <defs>
-                <clipPath id="archClip"><path d="M12,976 L12,330 A320,320 0 0 1 651,330 L651,976 Z"/></clipPath>
-                <clipPath id="pane1"><path d="M70,300 A300,300 0 0 1 470,90 L390,240 L150,390 Z"/></clipPath>
-                <clipPath id="pane2"><path d="M30,400 L260,570 L170,750 L30,730 Z"/></clipPath>
-                <clipPath id="pane3"><path d="M390,340 L450,660 L240,540 Z"/></clipPath>
-                <clipPath id="pane4"><path d="M220,830 L633,790 L633,958 L260,958 Z"/></clipPath>
-                <pattern id="mosaic" width="72" height="72" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
-                  <rect width="72" height="72" fill="#241a12"/>
-                  <polygon points="4,4 38,0 44,30 10,40" fill="#f2994a"/>
-                  <polygon points="44,6 70,10 66,42 46,32" fill="#e4572e"/>
-                  <polygon points="8,44 42,34 50,68 14,70" fill="#f2c94c"/>
-                  <polygon points="48,36 68,46 64,70 52,68" fill="#c0392b"/>
-                </pattern>
-              </defs>
-              <g clip-path="url(#archClip)">
-                <rect width="663" height="988" fill="url(#mosaic)"/>
-                <polygon points="470,90 651,250 651,620 450,660 390,340 390,240" fill="url(#mosaic)" opacity=".92"/>
-                <polygon points="150,390 390,240 390,340 240,540 260,570 170,750 260,958 30,958 30,730 170,750 260,570" fill="url(#mosaic)" opacity=".55"/>
-                {galleryPanes[0] && <image href={galleryPanes[0]} x="0" y="0" width="663" height="430" preserveAspectRatio="xMidYMid slice" clip-path="url(#pane1)"/>}
-                {galleryPanes[1] && <image href={galleryPanes[1]} x="0" y="380" width="300" height="390" preserveAspectRatio="xMidYMid slice" clip-path="url(#pane2)"/>}
-                {galleryPanes[2] && <image href={galleryPanes[2]} x="220" y="320" width="250" height="360" preserveAspectRatio="xMidYMid slice" clip-path="url(#pane3)"/>}
-                {galleryPanes[3] && <image href={galleryPanes[3]} x="200" y="770" width="463" height="218" preserveAspectRatio="xMidYMid slice" clip-path="url(#pane4)"/>}
-                <g fill="none" stroke="#17110c" stroke-width="14" stroke-linejoin="round">
-                  <path d="M70,300 A300,300 0 0 1 470,90 L390,240 L150,390 Z"/>
-                  <path d="M30,400 L260,570 L170,750 L30,730 Z"/>
-                  <path d="M390,340 L450,660 L240,540 Z"/>
-                  <path d="M220,830 L633,790 L633,958 L260,958 Z"/>
-                  <path d="M150,390 L390,240 M390,340 L450,660 M240,540 L390,340"/>
-                </g>
-              </g>
-              <path d="M12,976 L12,330 A320,320 0 0 1 651,330 L651,976 Z" fill="none" stroke="#17110c" stroke-width="24"/>
-            </svg>
+            {galleryPanes.map((src: string, i: number) => src && (
+              <img class:list={['under-photo', `under-${i + 1}`]} src={src} alt={gallery[i]?.caption || 'カフェの写真'} loading="lazy" />
+            ))}
+            <img class="stained-overlay" src={stainedWindow?.src} alt="ステンドグラスの窓" loading="lazy" />
           </div>
           <p class="gallery-note">写真は管理画面の「ギャラリー」で登録した順に、窓の大きな4つの部分へ入ります。</p>
         </section>
@@ -1462,4 +1433,13 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
 
   .stained-gallery { aspect-ratio: 663 / 988; }
   .stained-gallery svg { display: block; width: 100%; height: 100%; }
+
+  /* ギャラリー: 透過ステンドグラスを写真の上にかぶせる */
+  .stained-gallery { position: relative; aspect-ratio: 663 / 988; overflow: hidden; background: #fdf8ef; }
+  .under-photo { position: absolute; object-fit: cover; }
+  .under-1 { left: 0; top: 0; width: 78%; height: 42%; }
+  .under-2 { left: 0; top: 36%; width: 46%; height: 42%; }
+  .under-3 { left: 32%; top: 30%; width: 42%; height: 42%; }
+  .under-4 { left: 26%; top: 76%; width: 74%; height: 24%; }
+  .stained-overlay { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
 </style>
