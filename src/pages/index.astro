@@ -1529,4 +1529,12 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
     .hero, .hero-photo, .hero-slider { height: 100svh; min-height: 100svh; }
     .hero-slide img { height: 100%; object-fit: cover; }
   }
+
+  /* 店名と概要は写真上部、1秒表示アニメーション */
+  .hero-caption { top: 0; bottom: auto; padding: 5.2rem 1.2rem 3rem;
+    background: linear-gradient(rgba(40,26,14,.72), transparent);
+    animation: hero-caption-in 1s ease .2s both; }
+  @keyframes hero-caption-in { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+  .hero-dots { bottom: 1rem; }
+  @media (prefers-reduced-motion: reduce) { .hero-caption { animation: none; } }
 </style>
