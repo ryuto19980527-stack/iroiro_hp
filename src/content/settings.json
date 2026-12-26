@@ -5,12 +5,16 @@
   "heroAlt": "ステンドグラスカフェの仮イメージイラスト",
   "heroImages": [
     {
-      "image": "/src/assets/uploads/hero.svg",
-      "alt": "ステンドグラスの仮イメージ（スライド動作確認用の仮写真）"
+      "image": "/src/assets/uploads/ig-6.jpg",
+      "alt": "ステンドグラスのランプ"
     },
     {
-      "image": "/src/assets/uploads/hero-placeholder-2.svg",
-      "alt": "ステンドグラスの仮イメージ2（スライド動作確認用の仮写真）"
+      "image": "/src/assets/uploads/ig-8.jpg",
+      "alt": "店内の様子"
+    },
+    {
+      "image": "/src/assets/uploads/ig-2.jpg",
+      "alt": "店内の展示"
     }
   ],
   "aboutTitle": "ステンドグラスと、ゆっくり流れる時間",
