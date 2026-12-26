@@ -72,7 +72,7 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
         <a href="#about">お店について</a>
         {gallery.length > 0 && <a href="#gallery">ギャラリー</a>}
         <a href="#menu">メニュー</a>
-        {instagramPosts.length > 0 && <a href="https://www.instagram.com/iroiro.grasss/" target="_blank" rel="noreferrer" aria-label="Instagramを開く"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".5" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="url(#igGrad)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="url(#igGrad)" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.5" fill="#d62976"/></svg></a>}
+        {instagramPosts.length > 0 && <a class="nav-icon-link" href="https://www.instagram.com/iroiro.grasss/" target="_blank" rel="noreferrer" aria-label="Instagramを開く"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".5" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="url(#igGrad)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="url(#igGrad)" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.5" fill="#d62976"/></svg></a>}
         <a href={settings.googleMapsUrl} target="_blank" rel="noreferrer" aria-label="Googleマップを開く"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="gmClip"><path d="M12 22.2S3.8 15.4 3.8 9.6a8.2 8.2 0 0 1 16.4 0C20.2 15.4 12 22.2 12 22.2Z"/></clipPath><filter id="gmBlur"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g clip-path="url(#gmClip)"><g filter="url(#gmBlur)"><circle cx="5" cy="4" r="7" fill="#4285f4"/><circle cx="19" cy="4" r="7" fill="#ea4335"/><circle cx="20" cy="13" r="6" fill="#fbbc04"/><circle cx="12" cy="21" r="8" fill="#34a853"/><circle cx="4" cy="14" r="5" fill="#34a853" opacity=".7"/></g></g><circle cx="12" cy="9.6" r="3.6" fill="#fff"/></svg></a>
       </nav>
     </header>
@@ -1558,5 +1558,12 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
     .brand-logo { height: 24px; }
     .header-nav { gap: 0; }
     .header-nav a { padding: .25rem .16rem; font-size: .68rem; }
+  }
+
+  .header-nav .nav-icon-link { margin-left: auto; }
+  @media (max-width: 720px) {
+    .nav-icon { width: 38px; height: 38px; }
+    .header-nav { flex: 1; }
+    .hero-caption { padding-top: 5.6rem; }
   }
 </style>
