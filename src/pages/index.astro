@@ -134,10 +134,11 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
             <h2 id="about-title">{settings.aboutTitle}</h2>
             {(settings.aboutBody ?? '').split('\n\n').filter(Boolean).map((paragraph) => <p>{paragraph}</p>)}
           </div>
-          <div class="glass-panel stained" aria-hidden="true">
-            {aboutImage ? <img class="about-image" src={aboutImage.src} alt="" /> : (
-              <><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></>
-            )}
+          <div class="stained-gallery about-stained">
+            {galleryPanes.map((src: string, i: number) => src && (
+              <img class:list={['under-photo', `under-${i + 1}`]} src={src} alt={gallery[i]?.caption || 'カフェの写真'} loading="lazy" />
+            ))}
+            <img class="stained-overlay" src={stainedWindow?.src} alt="ステンドグラスの窓" loading="lazy" />
           </div>
         </div>
       </section>
@@ -149,13 +150,14 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
             <h2 id="gallery-title">ギャラリー</h2>
             <p>外観やステンドグラス、店内の様子をご紹介します。</p>
           </div>
-          <div class="stained-gallery">
-            {galleryPanes.map((src: string, i: number) => src && (
-              <img class:list={['under-photo', `under-${i + 1}`]} src={src} alt={gallery[i]?.caption || 'カフェの写真'} loading="lazy" />
+          <div class="photo-grid">
+            {gallery.map((item: any) => item.image && (
+              <figure class="photo-cell">
+                <img src={item.image.src} alt={item.caption || item.title || 'カフェの写真'} loading="lazy" />
+                {item.caption && <figcaption>{item.caption}</figcaption>}
+              </figure>
             ))}
-            <img class="stained-overlay" src={stainedWindow?.src} alt="ステンドグラスの窓" loading="lazy" />
           </div>
-          <p class="gallery-note">写真は管理画面の「ギャラリー」で登録した順に、窓の大きな3つの部分へ入ります。</p>
         </section>
       )}
 
@@ -1462,4 +1464,12 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
   .under-3 { left: 9.2%; top: 71.9%; width: 41.4%; height: 25.1%; }
 
   .under-1 { clip-path: polygon(0 28%, 72% 0, 100% 0, 100% 100%, 0 100%); }
+
+  /* About: ステンドグラス窓 / ギャラリー: 写真グリッド PC5列・スマホ3列 */
+  .about-stained { width: min(520px, 100%); margin: 0 auto; }
+  .photo-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: .6rem; }
+  .photo-cell { margin: 0; }
+  .photo-cell img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .6rem; display: block; }
+  .photo-cell figcaption { font-size: .8rem; color: var(--muted); margin-top: .3rem; text-align: center; }
+  @media (max-width: 720px) { .photo-grid { grid-template-columns: repeat(3, 1fr); gap: .4rem; } }
 </style>
