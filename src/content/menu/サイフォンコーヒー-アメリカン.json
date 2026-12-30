@@ -1,0 +1,10 @@
+{
+  "name": "サイフォンコーヒー(アメリカン)",
+  "category": "ドリンク",
+  "price": 500,
+  "description": "説明文",
+  "image": "",
+  "recommended": false,
+  "soldOut": false,
+  "order": 99
+}
