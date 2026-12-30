@@ -58,7 +58,7 @@ collections:
         widget: select
         options: [ドリンク, フード, スイーツ, その他]
       - { label: 価格（円）, name: price, widget: number, value_type: int, min: 0 }
-      - { label: 説明, name: description, widget: text }
+      - { label: 説明（任意）, name: description, widget: text, required: false }
       - label: 写真
         name: image
         widget: image
