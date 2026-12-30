@@ -192,7 +192,7 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
                       {item.recommended && <span class="badge">おすすめ</span>}
                       {item.soldOut && <span class="badge muted">売り切れ</span>}
                     </div>
-                    <p>{item.description}</p>
+                    {item.description && <p>{item.description}</p>}
                   </div>
                   <p class="price">¥{item.price.toLocaleString('ja-JP')}</p>
                 </article>

@@ -7,7 +7,7 @@ const menu = defineCollection({
     name: z.string(),
     category: z.string(),
     price: z.number().int().nonnegative(),
-    description: z.string(),
+    description: z.string().optional().default(''),
     image: z.string().optional(),
     recommended: z.boolean().default(false),
     soldOut: z.boolean().default(false),
