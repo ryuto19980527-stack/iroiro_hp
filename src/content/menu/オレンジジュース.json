@@ -1,0 +1,10 @@
+{
+  "name": "オレンジジュース",
+  "category": "ドリンク",
+  "price": 400,
+  "description": "説明文",
+  "image": "",
+  "recommended": false,
+  "soldOut": false,
+  "order": 99
+}
