@@ -1,0 +1,10 @@
+{
+  "name": "季節のドリンク(HOT or ソーダ)",
+  "category": "ドリンク",
+  "price": 600,
+  "description": "",
+  "image": "",
+  "recommended": false,
+  "soldOut": false,
+  "order": 99
+}
