@@ -1,1 +1,10 @@
-{"category":"スイーツ","description":"季節の素材を使った、その日だけのケーキ。（たたき台）","name":"本日の手作りケーキ","order":2,"price":600,"recommended":true,"soldOut":false}
+{
+  "name": "米粉の季節のシフォンケーキ",
+  "category": "スイーツ",
+  "price": 800,
+  "description": "ドリンク付き/単品500円",
+  "image": "",
+  "recommended": true,
+  "soldOut": false,
+  "order": 2
+}
