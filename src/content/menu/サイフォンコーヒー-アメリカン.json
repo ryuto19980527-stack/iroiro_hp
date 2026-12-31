@@ -3,7 +3,7 @@
   "category": "ドリンク",
   "price": 500,
   "description": "",
-  "image": "",
+  "image": "/src/assets/uploads/1000002039.jpg",
   "recommended": false,
   "soldOut": false,
   "order": 6
