@@ -3,7 +3,7 @@
   "category": "フード",
   "price": 1550,
   "description": "メイン料理＋手作りパン＋ドリンク",
-  "image": "",
+  "image": "/src/assets/uploads/1000002032.jpg",
   "recommended": false,
   "soldOut": false,
   "order": 2
