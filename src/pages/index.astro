@@ -145,6 +145,12 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
             <p class="eyebrow dark">ABOUT</p>
             <h2 id="about-title">{settings.aboutTitle}</h2>
             {(settings.aboutBody ?? '').split('\n\n').filter(Boolean).map((paragraph) => <p>{paragraph}</p>)}
+            {(settings as any).ownerMessage && (
+              <div class="owner-message">
+                <p class="owner-message-label">店主からのメッセージ</p>
+                <p>{(settings as any).ownerMessage}</p>
+              </div>
+            )}
           </div>
           <div class="stained-gallery about-stained">
             {galleryPanes.map((src: string, i: number) => src && (
@@ -601,6 +607,21 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
   .section { width: min(1120px, 92vw); margin: 0 auto; padding: clamp(3.5rem, 8vw, 6rem) 0; }
   .section-head { margin-bottom: 2rem; }
   .section-head p { color: var(--muted); }
+  .owner-message {
+    margin-top: 1.6rem;
+    padding: 1.1rem 1.3rem;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--amber);
+    border-radius: 12px;
+    background: rgba(255, 250, 242, .7);
+  }
+  .owner-message-label {
+    margin: 0 0 .5rem;
+    font-weight: 700;
+    color: var(--amber);
+    letter-spacing: .08em;
+  }
+  .owner-message p:last-child { margin: 0; }
   .news-card {
     display: grid; grid-template-columns: 8rem 1fr; gap: 1.5rem;
     padding: 1.4rem; border: 1px solid var(--line); border-radius: 1.2rem; background: #fff;
