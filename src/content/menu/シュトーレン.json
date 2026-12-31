@@ -1,0 +1,10 @@
+{
+  "name": "シュトーレン",
+  "category": "テイクアウト",
+  "price": 800,
+  "description": "ハーフ 400円",
+  "image": "",
+  "recommended": false,
+  "soldOut": false,
+  "order": 15
+}
