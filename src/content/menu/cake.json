@@ -3,7 +3,7 @@
   "category": "スイーツ",
   "price": 800,
   "description": "ドリンク付き/単品500円",
-  "image": "",
+  "image": "/src/assets/uploads/1000002034.jpg",
   "recommended": false,
   "soldOut": false,
   "order": 3
