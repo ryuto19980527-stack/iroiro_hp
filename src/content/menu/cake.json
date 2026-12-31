@@ -4,7 +4,7 @@
   "price": 800,
   "description": "ドリンク付き/単品500円",
   "image": "",
-  "recommended": true,
+  "recommended": false,
   "soldOut": false,
   "order": 3
 }
