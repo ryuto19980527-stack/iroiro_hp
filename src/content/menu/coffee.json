@@ -1,10 +1,10 @@
 {
-  "name": "ブレンドコーヒー",
+  "name": "サイフォンコーヒー(ブレンド)",
   "category": "ドリンク",
-  "price": 540,
-  "description": "ほっとする味わいの定番ブレンド。（たたき台）",
-  "image": "/src/assets/uploads/1000001908.jpg",
+  "price": 500,
+  "description": "",
+  "image": "",
   "recommended": true,
   "soldOut": false,
-  "order": 1
+  "order": 8
 }
