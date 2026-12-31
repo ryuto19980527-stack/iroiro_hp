@@ -56,7 +56,7 @@ collections:
       - label: カテゴリ
         name: category
         widget: select
-        options: [ドリンク, フード, スイーツ, その他]
+        options: [ドリンク, フード, スイーツ, テイクアウト, その他]
       - { label: 価格（円）, name: price, widget: number, value_type: int, min: 0 }
       - { label: 説明（任意）, name: description, widget: text, required: false }
       - label: 写真
