@@ -2,7 +2,7 @@
   "name": "鶏肉と野菜の和風煮込み",
   "category": "フード",
   "price": 1350,
-  "description": "メイン料理＋手作りパン＋ドリンク",
+  "description": "メイン料理＋ドリンク＋手作りパンorライス",
   "image": "/src/assets/uploads/1000002029.jpg",
   "recommended": false,
   "soldOut": false,
