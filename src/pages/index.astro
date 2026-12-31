@@ -37,6 +37,12 @@ const gallery = Object.values(galleryModules)
   .map((item: any) => ({ ...item, image: resolveUpload(item.image) }))
   .filter((item: any) => item.image)
   .sort((a: any, b: any) => (a.order ?? 99) - (b.order ?? 99));
+const newsModules = import.meta.glob('../content/news/*.md', { eager: true });
+const news = Object.values(newsModules)
+  .map((m: any) => ({ title: m.frontmatter?.title ?? '', date: new Date(m.frontmatter?.date), Content: m.Content }))
+  .filter((item: any) => item.title && !Number.isNaN(item.date.getTime()))
+  .sort((a: any, b: any) => b.date.getTime() - a.date.getTime());
+const formatDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
 const logoImage = resolveUpload('/src/assets/uploads/logo-intro.png');
 const stainedWindow = resolveUpload('/src/assets/uploads/stained-overlay.png');
 const galleryPanes = [0,1,2].map(i => gallery[i]?.image?.src ?? heroSlides[i % heroSlides.length]?.src);
@@ -122,13 +128,15 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
           <p class="eyebrow dark">NEWS</p>
           <h2 id="news-title">お知らせ</h2>
         </div>
-        <article class="news-card">
-          <time datetime="2026-12-24">2026.12.24</time>
-          <div>
-            <h3>ホームページのたたき台を作りました</h3>
-            <p>店名・メニュー・写真が決まったら、このお知らせも管理ページから差し替えられます。</p>
-          </div>
-        </article>
+        {news.map((item: any) => (
+          <article class="news-card">
+            <time datetime={item.date.toISOString().slice(0, 10)}>{formatDate(item.date)}</time>
+            <div>
+              <h3>{item.title}</h3>
+              <item.Content />
+            </div>
+          </article>
+        ))}
       </section>
 
       <section class="section about" data-watermark="ABOUT" id="about" aria-labelledby="about-title">
