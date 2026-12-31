@@ -152,12 +152,9 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
               </div>
             )}
           </div>
-          <div class="stained-gallery about-stained">
-            {galleryPanes.map((src: string, i: number) => src && (
-              <img class:list={['under-photo', `under-${i + 1}`]} src={src} alt={gallery[i]?.caption || 'カフェの写真'} loading="lazy" />
-            ))}
-            <img class="stained-overlay" src={stainedWindow?.src} alt="ステンドグラスの窓" loading="lazy" />
-          </div>
+          <figure class="about-photo">
+            <img src={resolveUpload('/src/assets/uploads/about-collage.jpg')?.src} alt="ステンドグラスとお料理、店内の様子" loading="lazy" />
+          </figure>
         </div>
       </section>
 
@@ -621,6 +618,8 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
     letter-spacing: .08em;
   }
   .owner-message p:last-child { margin: 0; }
+  .about-photo { margin: 0; display: grid; place-items: center; }
+  .about-photo img { width: min(100%, 460px); height: auto; display: block; }
   .news-card {
     display: grid; grid-template-columns: 8rem 1fr; gap: 1.5rem;
     padding: 1.4rem; border: 1px solid var(--line); border-radius: 1.2rem; background: #fff;
