@@ -522,7 +522,8 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
         });
         heroSlider.addEventListener('pointercancel', () => { startX = null; dragging = false; pauseThenResume(); });
         show(0);
-        startAuto();
+        // イントロ（約3.2秒）の間は1枚目で止め、終わってから自動送りを始める
+        window.setTimeout(startAuto, 3400);
       }
 
       // 先頭へ戻るボタン
