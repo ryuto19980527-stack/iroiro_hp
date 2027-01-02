@@ -31,5 +31,6 @@
   "instagramUrl": "https://www.instagram.com/iroiro.grasss/",
   "googleMapsUrl": "https://maps.app.goo.gl/PUeBTQL8nyumryjc8",
   "heroAlt": "ステンドグラスカフェの仮イメージイラスト",
-  "heroImage": "/src/assets/uploads/1000001907.jpg"
+  "heroImage": "/src/assets/uploads/1000001907.jpg",
+  "galleryVisible": false
 }
