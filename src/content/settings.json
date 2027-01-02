@@ -11,7 +11,7 @@
       "alt": "お料理"
     },
     {
-      "image": "/src/assets/uploads/ig-8.jpg",
+      "image": "/src/assets/uploads/1000002051.jpg",
       "alt": "店内"
     },
     {
@@ -30,7 +30,7 @@
   "phone": "090-3852-1774",
   "instagramUrl": "https://www.instagram.com/iroiro.grasss/",
   "googleMapsUrl": "https://maps.app.goo.gl/PUeBTQL8nyumryjc8",
+  "galleryVisible": false,
   "heroAlt": "ステンドグラスカフェの仮イメージイラスト",
-  "heroImage": "/src/assets/uploads/1000001907.jpg",
-  "galleryVisible": false
+  "heroImage": "/src/assets/uploads/1000001907.jpg"
 }
