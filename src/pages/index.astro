@@ -152,8 +152,16 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
               </div>
             )}
           </div>
-          <figure class="about-photo">
-            <img src={resolveUpload('/src/assets/uploads/about-collage.png')?.src} alt="ステンドグラスとお料理、店内の様子" loading="lazy" />
+          <figure class="about-photo about-triptych" aria-label="ステンドグラスのランプ、手作りスイーツ、レモンの写真">
+            <span class="about-frame about-frame-side about-frame-left">
+              <img src={resolveUpload('/src/assets/uploads/about-sweets.jpg')?.src} alt="青いリボンで包まれた手作りスイーツ" loading="lazy" />
+            </span>
+            <span class="about-frame about-frame-main">
+              <img src={resolveUpload('/src/assets/uploads/about-lamp.jpg')?.src} alt="ステンドグラスのランプ" loading="lazy" />
+            </span>
+            <span class="about-frame about-frame-side about-frame-right">
+              <img src={resolveUpload('/src/assets/uploads/about-lemon.jpg')?.src} alt="かごに入ったレモン" loading="lazy" />
+            </span>
           </figure>
         </div>
       </section>
@@ -620,6 +628,40 @@ const title = `${shopName}｜南島原のステンドグラスカフェ`;
   .owner-message p:last-child { margin: 0; }
   .about-photo { margin: 0; display: grid; place-items: center; }
   .about-photo img { width: min(100%, 460px); height: auto; display: block; }
+  .about-triptych {
+    position: relative; display: grid; grid-template-columns: 1fr 1.25fr 1fr;
+    align-items: center; gap: clamp(.55rem, 2vw, 1rem);
+    width: min(100%, 560px); margin: 0 auto; padding: 1.2rem .4rem;
+  }
+  .about-triptych::before {
+    content: ""; position: absolute; inset: 4% 8%;
+    border: 1px solid rgba(176, 132, 74, .45);
+    border-radius: 999px 999px 1.6rem 1.6rem;
+    background: linear-gradient(160deg, rgba(255,255,255,.55), rgba(246,234,217,.18));
+    pointer-events: none;
+  }
+  .about-frame {
+    position: relative; display: block; padding: clamp(.32rem, 1.2vw, .5rem);
+    background: linear-gradient(155deg, #fffdf8, #f3e5cf);
+    border: 1px solid rgba(176, 132, 74, .55);
+    box-shadow: 0 18px 38px rgba(83, 52, 24, .22), inset 0 0 0 1px rgba(255,255,255,.8);
+  }
+  .about-frame::after {
+    content: ""; position: absolute; inset: clamp(.32rem, 1.2vw, .5rem);
+    border: 1px solid rgba(255,255,255,.65); pointer-events: none;
+  }
+  .about-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .about-frame-main {
+    z-index: 2; aspect-ratio: 3 / 4.15;
+    border-radius: 999px 999px 1.1rem 1.1rem;
+  }
+  .about-frame-main img { border-radius: 999px 999px .75rem .75rem; }
+  .about-frame-main::after { border-radius: 999px 999px .75rem .75rem; }
+  .about-frame-side { aspect-ratio: 3 / 3.7; border-radius: 999px 999px .9rem .9rem; }
+  .about-frame-side img { border-radius: 999px 999px .6rem .6rem; }
+  .about-frame-side::after { border-radius: 999px 999px .6rem .6rem; }
+  .about-frame-left { transform: translateY(1.4rem) rotate(-2.5deg); }
+  .about-frame-right { transform: translateY(-.6rem) rotate(2.5deg); }
   .news-card {
     display: grid; grid-template-columns: 8rem 1fr; gap: 1.5rem;
     padding: 1.4rem; border: 1px solid var(--line); border-radius: 1.2rem; background: #fff;
